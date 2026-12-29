@@ -55,7 +55,7 @@ test('прошлый сезон открывается по датам, буду
   await expect(season(page).getByText('Расчётный итог года')).toBeHidden();
   await season(page).getByRole('button', { name: 'К следующей дате' }).click();
   await expect(season(page).getByText(/^ожидается 12,7/)).toBeVisible();
-  await expect(season(page).getByText('Уточнение на эту дату статистически не подтверждено.')).toBeVisible();
+  await expect(season(page).getByText('статистически не подтвердилось')).toBeVisible();
   await season(page).getByRole('button', { name: 'К следующей дате' }).click();
   await expect(season(page).getByText(/^ожидается 17,3, от 14,3 до 19,8/)).toBeVisible();
   await season(page).getByRole('button', { name: 'К концу кампании' }).click();
@@ -84,7 +84,7 @@ test('без сервиса дозы открывается история и р
   await useServer(page, 18023);
   await openNitrogen(page);
   await expect(page.getByRole('alert')).toContainText('Новые расчёты недоступны');
-  await expect(advice(page)).toBeHidden();
+  await expect(advice(page).getByRole('button', { name: 'Рассчитать' })).toBeDisabled();
   await page.getByRole('button', { name: /Совет о дозе, опорное поле/ }).click();
   await expect(page.getByRole('slider')).toBeVisible();
   await page.getByRole('button', { name: 'Подбор удобрения' }).click();
@@ -103,6 +103,64 @@ test('на телефоне ничего не шире экрана', async ({ p
   await openNitrogen(page);
   await advice(page).getByRole('button', { name: 'Рассчитать' }).click();
   await expect(advice(page).getByRole('slider')).toBeVisible();
-  const widest = await page.locator('section, section > div, .advice td').evaluateAll((all) => Math.max(...all.map((e) => e.getBoundingClientRect().right)));
-  expect(widest).toBeLessThanOrEqual(360);
+  const table = advice(page).locator('table');
+  await expect(table.locator('td')).toHaveCount(9);
+  const right = await advice(page).locator('td, th, p, label').evaluateAll((all) => Math.max(...all.map((e) => e.getBoundingClientRect().right)));
+  expect(right).toBeLessThanOrEqual(360 - 16); // поле карточки
+});
+
+test('открытый результат не исчезает, когда сервис перестал отвечать', async ({ page }) => {
+  let down = false;
+  await page.route('**/nitrogen/status/', (route) => (down ? route.fulfill({ json: { state: 'unavailable' } }) : route.continue()));
+  await openNitrogen(page);
+  await advice(page).getByRole('button', { name: 'Рассчитать' }).click();
+  await expect(advice(page).getByRole('slider')).toBeVisible();
+  down = true;
+  await page.evaluate(() => window.dispatchEvent(new Event('visibilitychange')));
+  await expect(page.getByRole('alert')).toContainText('Новые расчёты недоступны');
+  await expect(advice(page).getByRole('slider')).toBeVisible();
+  await page.getByRole('button', { name: 'Подбор удобрения' }).click();
+  await page.getByRole('button', { name: 'Доза азота', exact: true }).click();
+  await expect(advice(page).getByRole('slider')).toBeVisible();
+});
+
+test('для непроверенного поля нет выводов, проверенных на опорном', async ({ page }) => {
+  await page.route(/nitrogen\/(seasons|runs\/[0-9a-f-]+)\/$/, async (route) => {
+    const run = await (await route.fetch()).json();
+    run.result?.steps?.forEach((s: { coverage: number | null }) => (s.coverage = null));
+    await route.fulfill({ json: run });
+  });
+  await openNitrogen(page);
+  await season(page).getByRole('button', { name: 'Начать' }).click();
+  await expect(season(page).getByText('Точность такого расчёта проверена только для опорного поля')).toBeVisible({ timeout: 40_000 });
+  for (const name of ['К следующей дате', 'К следующей дате', 'К концу кампании']) await season(page).getByRole('button', { name }).click();
+  await expect(season(page).getByText(/На опорном поле|в проверке/i)).toHaveCount(0);
+  await expect(season(page).getByRole('status')).toBeFocused();
+});
+
+test('в тёмной теме текст виден', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await page.locator('select[name=cropType]').selectOption('Barley');
+  await page.getByRole('button', { name: 'Получить рекомендацию' }).click();
+  const enter = page.getByRole('button', { name: 'Рассчитать дозу азота для ячменя' });
+  await expect(enter).toBeVisible();
+  /** Контраст текста с ближайшим непрозрачным фоном (WCAG). */
+  const contrast = (selector: ReturnType<Page['locator']>) =>
+    selector.evaluateAll((all) =>
+      all.map((element) => {
+        const rgb = (c: string) => (c.match(/[\d.]+/g) ?? []).map(Number);
+        const light = (c: number[]) => c.slice(0, 3).map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+        let node: Element | null = element;
+        while (node && (rgb(getComputedStyle(node).backgroundColor)[3] ?? 1) === 0) node = node.parentElement;
+        const [a, b] = [light(rgb(getComputedStyle(element).color)), light(node ? rgb(getComputedStyle(node).backgroundColor) : [255, 255, 255])].sort((x, y) => y - x);
+        return { text: element.textContent!.slice(0, 40), ratio: (a + 0.05) / (b + 0.05) };
+      }).filter((r) => r.ratio < 4.5),
+    );
+  expect(await contrast(enter)).toEqual([]);
+  await enter.click();
+  await expect(season(page)).toBeVisible();
+  expect(await contrast(page.locator('section p, section h2, section h3, section label, section button:enabled'))).toEqual([]);
+  await page.getByLabel('Культура').selectOption('other');
+  expect(await contrast(page.locator('section p'))).toEqual([]);
 });

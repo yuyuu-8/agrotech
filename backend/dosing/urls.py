@@ -5,7 +5,7 @@ from . import views
 
 
 class FieldIdConverter(StringConverter):
-    regex = "[0-9a-z_.-]{1,40}"
+    regex = "[0-9a-z][0-9a-z_.-]{0,39}"
 
 
 register_converter(FieldIdConverter, "field_id")

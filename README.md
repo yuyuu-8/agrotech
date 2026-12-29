@@ -36,22 +36,24 @@
 
 ## 🌱 Доза азота
 
-Вкладка «Доза азота» рассчитывает дозу для ярового ячменя и показывает прошлый сезон по шагам. Расчёт выполняет отдельный сервис [pareto-field](https://github.com/yuyuu-8/pareto-field) на модели роста WOFOST 8.1; AgroTech обращается к нему по HTTP и хранит историю у себя.
+Вкладка «Доза азота» рассчитывает дозу для ярового ячменя и показывает прошлый сезон по шагам. Расчёт выполняет отдельный сервис `pareto-field` на модели роста WOFOST 8.1. Его репозиторий и репозиторий модели `optima-moo` пока закрыты; обе папки должны лежать рядом с этой. AgroTech обращается к сервису по HTTP и хранит историю у себя.
+
+Нужны Python 3.12, Node.js 22 и [uv](https://docs.astral.sh/uv/).
 
 ```bash
-# 1. сервис дозы азота (порт 8010)
+# 1. сервис дозы азота, порт 8010
 cd pareto-field/api && uv run python -m pareto_field
-# 2. сервер AgroTech
-cd backend && python -m venv .venv && .venv/bin/pip install -r requirements.txt   # macOS: brew install libomp
+# 2. сервер AgroTech, порт 8020
+cd agrotech/backend && python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt   # macOS: ещё brew install libomp
 .venv/bin/python manage.py migrate
-PARETO_API_URL=http://127.0.0.1:8010 .venv/bin/python manage.py runserver 8000
-# 3. сайт
-cd agtech-app && npm ci && npm run dev
+PARETO_API_URL=http://127.0.0.1:8010 .venv/bin/python manage.py runserver 8020
+# 3. сайт, http://localhost:5173
+cd agrotech/agtech-app && npm ci && VITE_API_URL=http://127.0.0.1:8020 npm run dev
 ```
 
 Без `PARETO_API_URL` вкладка отключена, остальное работает как обычно. Аутентификации между серверами нет: сервис дозы должен быть доступен только серверу AgroTech.
 
-Тесты: `python manage.py test` в `backend`, `npm run e2e` в `agtech-app` (нужны Chrome и папка `pareto-field` рядом с репозиторием).
+Тесты: `.venv/bin/python manage.py test` в `backend`, `npm run e2e` в `agtech-app` (нужны Google Chrome, `backend/.venv` и папка `pareto-field` рядом).
 
 ---
 
@@ -110,8 +112,9 @@ web-interface/
 Откройте терминал, перейдите в папку бэкенда и запустите сервер:
 ```bash
 cd backend
-# Активируйте виртуальное окружение (если используете)
-python manage.py runserver
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py runserver
 ```
 API будет доступно по адресу: `http://localhost:8000/`
 

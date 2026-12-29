@@ -4,7 +4,6 @@ import { PredictionForm } from './components/PredictionForm';
 import { ResultView } from './components/ResultView';
 import { useFertilizerPrediction } from './hooks/useFertilizerPrediction';
 import { NitrogenPage } from './nitrogen/NitrogenPage';
-import { secondary } from './nitrogen/ui';
 import { Leaf } from 'lucide-react';
 
 const queryClient = new QueryClient();
@@ -12,7 +11,12 @@ const queryClient = new QueryClient();
 const DashboardCore = () => {
   const { mutate, data, isPending, variables } = useFertilizerPrediction();
   const [tab, setTab] = useState<'fertilizer' | 'nitrogen'>('fertilizer');
+  const [opened, setOpened] = useState(false); // после первого открытия раздел не сбрасывается
   const crop = variables?.cropType ?? null;
+  const openNitrogen = () => {
+    setOpened(true);
+    setTab('nitrogen');
+  };
   const tabClass = (name: typeof tab) =>
     `px-4 py-2 font-medium border-b-2 ${tab === name ? 'border-emerald-600 text-slate-900' : 'border-transparent text-slate-600'}`;
 
@@ -26,10 +30,10 @@ const DashboardCore = () => {
       <main className="max-w-5xl mx-auto mt-8 px-4">
         <nav className="mb-6 flex gap-2 border-b border-slate-200">
           <button type="button" className={tabClass('fertilizer')} aria-current={tab === 'fertilizer' ? 'page' : undefined} onClick={() => setTab('fertilizer')}>Подбор удобрения</button>
-          <button type="button" className={tabClass('nitrogen')} aria-current={tab === 'nitrogen' ? 'page' : undefined} onClick={() => setTab('nitrogen')}>Доза азота</button>
+          <button type="button" className={tabClass('nitrogen')} aria-current={tab === 'nitrogen' ? 'page' : undefined} onClick={openNitrogen}>Доза азота</button>
         </nav>
 
-        {tab === 'nitrogen' && <NitrogenPage key={crop} crop={crop} />}
+        {opened && <div hidden={tab !== 'nitrogen'}><NitrogenPage key={crop} crop={crop} /></div>}
         <div hidden={tab !== 'fertilizer'}>
         <div className="mb-6 flex items-center justify-between">
           <div>
@@ -48,9 +52,10 @@ const DashboardCore = () => {
             <ResultView result={data} />
             <p className="mt-4 text-sm text-slate-600">
               Подбор удобрения – учебная модель: она обучена на расширенном наборе данных и на полевых опытах не проверена.
+              В этих данных при осадках больше 280 мм почти всегда указан карбамид (Urea); вымывание азота они не учитывают.
             </p>
             {crop === 'Barley' && (
-              <button type="button" className={`${secondary} mt-3`} onClick={() => setTab('nitrogen')}>Рассчитать дозу азота для ячменя</button>
+              <button type="button" className="mt-3 px-4 py-2 rounded-lg font-medium text-sm border border-slate-400 text-slate-900" onClick={openNitrogen}>Рассчитать дозу азота для ячменя</button>
             )}
           </div>
         )}

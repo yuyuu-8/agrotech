@@ -1,4 +1,9 @@
+import time
+
+from django.http import Http404
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -10,38 +15,56 @@ from .models import NitrogenRun
 from .serializers import CropSerializer, PlaceSerializer, RunListSerializer, RunSerializer, SeasonSerializer
 
 HISTORY = 20
+HISTORY_SECONDS = 3         # столько история ждёт сервис, чтобы обновить незавершённые расчёты
+STATE = ("status", "progress", "result", "warnings", "error")
 
 
-def refresh(run: NitrogenRun) -> NitrogenRun:
+class DosingView(APIView):
+    """Все ошибки раздела в одном виде: {"detail": {"code", "message"}}."""
+
+    def handle_exception(self, exc):
+        if isinstance(exc, ValidationError):
+            message = "; ".join(f"{field}: {' '.join(map(str, problems))}" for field, problems in exc.detail.items())
+            exc = ServiceError(400, "INVALID_REQUEST", message)
+        elif isinstance(exc, Http404):
+            exc = ServiceError(404, "RUN_NOT_FOUND", "Расчёт не найден")
+        return super().handle_exception(exc)
+
+
+def refresh(run: NitrogenRun, timeout=client.TIMEOUT) -> NitrogenRun:
     """Забирает состояние незавершённого расчёта; завершённый больше не запрашивается."""
     if run.is_final:
         return run
     try:
-        remote = client.call("GET", f"/v1/runs/{run.remote_id}")
+        remote = client.call("GET", f"/v1/runs/{run.remote_id}", needs=STATE, timeout=timeout)
+        state = {key: remote[key] for key in STATE} | dict(error=remote["error"] or "")
     except ServiceError as error:
         if error.code != "RUN_NOT_FOUND":
             raise
-        run.status, run.error = "lost", "Сервис больше не хранит этот расчёт"
-    else:
-        run.status, run.progress, run.result = remote["status"], remote["progress"], remote["result"]
-        run.warnings, run.error = remote["warnings"], remote["error"] or ""
-    run.save()
+        state = dict(status="lost", error="Сервис больше не хранит этот расчёт")
+    # Пока шёл ответ, другой запрос мог записать готовый результат: его нельзя заменить более старым состоянием.
+    NitrogenRun.objects.filter(pk=run.pk).exclude(status__in=NitrogenRun.FINAL).update(**state, updated_at=timezone.now())
+    run.refresh_from_db()
     return run
 
 
 def start(kind: str, path: str, data: dict) -> Response:
     request = {k: v for k, v in data.items() if k != "crop"}
-    place = client.call("GET", f"/v1/fields/{data['field_id']}")
-    remote = client.call("POST", path, request)
+    place = client.call("GET", f"/v1/fields/{data['field_id']}", needs=("id", "lat", "lon"))
+    remote = client.call("POST", path, request, needs=("id",))
     name = "Опорное поле под Минском" if place["id"] == "reference" else f"Поле {place['lat']}; {place['lon']}"
     field, _ = Field.objects.get_or_create(field_id=place["id"], defaults=dict(name=name))
     # Сервис возвращает уже идущий или готовый расчёт с теми же условиями, поэтому и запись одна.
     run, _ = NitrogenRun.objects.get_or_create(remote_id=remote["id"], defaults=dict(
         kind=kind, field=field, request=request, place={k: place.get(k) for k in ("id", "lat", "lon", "soil", "soil_source")}))
-    return Response(RunSerializer(refresh(run)).data, status=202)
+    try:
+        refresh(run, client.SHORT)
+    except ServiceError:
+        pass            # расчёт уже запущен, его состояние сайт спросит отдельно
+    return Response(RunSerializer(run).data, status=202)
 
 
-class StatusView(APIView):
+class StatusView(DosingView):
     def get(self, request):
         if not client.is_enabled():
             return Response(dict(state="disabled"))
@@ -51,45 +74,48 @@ class StatusView(APIView):
             return Response(dict(state="unavailable", code=error.code))
 
 
-class FieldListView(APIView):
+class FieldListView(DosingView):
     def post(self, request):
         place = PlaceSerializer(data=request.data)
         place.is_valid(raise_exception=True)
         return Response(client.call("POST", "/v1/fields", place.validated_data), status=202)
 
 
-class FieldView(APIView):
+class FieldView(DosingView):
     def get(self, request, field_id):
         return Response(client.call("GET", f"/v1/fields/{field_id}"))
 
 
-class AdviceView(APIView):
+class AdviceView(DosingView):
     def post(self, request):
         body = CropSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         return start(NitrogenRun.Kind.ADVICE, "/v1/advice", body.validated_data)
 
 
-class SeasonView(APIView):
+class SeasonView(DosingView):
     def post(self, request):
         body = SeasonSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         return start(NitrogenRun.Kind.SEASON, "/v1/seasons", body.validated_data)
 
 
-class RunListView(APIView):
+class RunListView(DosingView):
     def get(self, request):
         """История. Незавершённые расчёты обновляются, если сервис отвечает."""
         runs = list(NitrogenRun.objects.select_related("field")[:HISTORY])
-        try:
-            for run in runs:
-                refresh(run)
-        except ServiceError:
-            pass
+        deadline = time.monotonic() + HISTORY_SECONDS
+        for run in runs:
+            if time.monotonic() > deadline:
+                break
+            try:
+                refresh(run, client.SHORT)
+            except ServiceError:
+                break
         return Response(RunListSerializer(runs, many=True).data)
 
 
-class RunView(APIView):
+class RunView(DosingView):
     def get(self, request, run_id):
         return Response(RunSerializer(refresh(get_object_or_404(NitrogenRun, id=run_id))).data)
 

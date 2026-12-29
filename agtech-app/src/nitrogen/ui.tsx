@@ -3,7 +3,7 @@ import { type ReactNode, useEffect } from 'react';
 import { api, NitrogenError, type Run } from './api';
 import { number, STATUS, WARNINGS } from './texts';
 
-export const card = 'p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-[var(--shadow)] border border-[var(--border)] text-left space-y-4';
+export const card = 'p-4 sm:p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-[var(--shadow)] border border-[var(--border)] text-left text-[var(--text-h)] space-y-4';
 export const title = 'text-xl font-bold text-[var(--text-h)]';
 export const input = 'w-full p-2 bg-white dark:bg-slate-800 border border-[var(--border)] rounded text-sm text-[var(--text-h)]';
 const button = 'px-4 py-2 rounded-lg font-medium text-sm disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
@@ -44,6 +44,7 @@ export function RunView({ id, onRestart, children }: { id: string; onRestart?: (
     return (
       <div className="space-y-3">
         <p role="status" className={note}>Расчёт {STATUS[run!.status] ?? run!.status}.</p>
+        {run!.status === 'failed' && <p className={note}>Причина: {run!.error || 'неизвестна'}</p>}
         {onRestart && <button type="button" className={secondary} onClick={onRestart}>Запросить снова</button>}
       </div>
     );
@@ -52,7 +53,7 @@ export function RunView({ id, onRestart, children }: { id: string; onRestart?: (
   return (
     <div className="space-y-3">
       <p role="status" className={note}>
-        {failureReason ? `${failureReason.message} Жду связи.` : run?.status === 'queued' ? 'Жду очереди…' : 'Считаю…'}
+        {failureReason ? `${failureReason.message.replace(/\.?$/, '.')} Жду связи.` : run?.status === 'queued' ? 'Жду очереди…' : 'Считаю…'}
       </p>
       <progress className="w-full h-2" value={evaluated} max={total} aria-label="Готовность расчёта" />
       <div className="flex items-center gap-4">

@@ -8,6 +8,7 @@ from django.test import TestCase, override_settings
 
 from . import client
 from .models import NitrogenRun
+from .views import refresh
 
 FIXTURES = Path(__file__).parent / "fixtures"
 recorded = lambda name: json.loads((FIXTURES / f"{name}.json").read_text())
@@ -28,6 +29,8 @@ class Service:
         answer = self.answers[name]
         if isinstance(answer, Exception):
             raise answer
+        if callable(answer):
+            answer = answer(request)
         status, body = answer if isinstance(answer, tuple) else (200, answer)
         return httpx.Response(status, content=body) if isinstance(body, bytes) else httpx.Response(status, json=body)
 
@@ -103,6 +106,32 @@ class DosingTest(TestCase):
         service.answers[name] = httpx.ConnectError("down")
         self.assertEqual([r["status"] for r in self.client.get(f"{API}/runs/").json()], ["running"])
 
+    def test_older_state_does_not_replace_the_result(self):
+        """Медленный ответ «считается» приходит после того, как другой запрос записал готовый результат."""
+        advice = recorded("advice")
+        name = f"GET /v1/runs/{advice['id']}"
+        running = advice | dict(status="running", result=None)
+        service = self.service(**{name: running})
+        run = NitrogenRun.objects.get(pk=self.post("advice", **BARLEY).json()["id"])
+
+        def slow(request):
+            NitrogenRun.objects.filter(pk=run.pk).update(status="done", result=advice["result"])
+            return running
+        service.answers[name] = slow
+        self.assertEqual(refresh(run).status, "done")
+        self.assertEqual(NitrogenRun.objects.get(pk=run.pk).result, advice["result"])
+
+    def test_run_that_has_started_is_returned_although_its_state_is_unknown(self):
+        self.service(**{f"GET /v1/runs/{recorded('advice')['id']}": httpx.ReadTimeout("slow")})
+        response = self.post("advice", **BARLEY)
+        self.assertEqual((response.status_code, response.json()["status"]), (202, "queued"))
+
+    def test_errors_have_one_form(self):
+        self.service()
+        self.assert_refused(self.post("seasons", **BARLEY, year="soon"), 400, "INVALID_REQUEST")
+        self.assert_refused(self.post("advice", **BARLEY, field_id=".."), 400, "INVALID_REQUEST")
+        self.assert_refused(self.client.get(f"{API}/runs/00000000-0000-0000-0000-000000000000/"), 404, "RUN_NOT_FOUND")
+
     def test_only_spring_barley(self):
         service = self.service()
         self.assert_refused(self.post("advice", crop="wheat"), 422, "CROP_NOT_SUPPORTED")
@@ -117,7 +146,7 @@ class DosingTest(TestCase):
 
     def test_failures_of_the_service(self):
         for answer, status, code in ((httpx.ConnectError("down"), 503, "SERVICE_UNAVAILABLE"), (httpx.ReadTimeout("slow"), 504, "SERVICE_TIMEOUT"),
-                                     ((500, dict(detail="boom")), 502, "BAD_UPSTREAM"), ((200, b"<html>"), 502, "BAD_UPSTREAM"),
+                                     ((500, dict(detail="boom")), 502, "BAD_UPSTREAM"), ((200, b"<html>"), 502, "BAD_UPSTREAM"), ((200, []), 502, "BAD_UPSTREAM"), ((200, {}), 502, "BAD_UPSTREAM"),
                                      ((422, dict(detail=[])), 502, "BAD_UPSTREAM")):
             with self.subTest(code=code), self.assertLogs("dosing.client") if status == 502 else mock.MagicMock():
                 self.service(**{"POST /v1/advice": answer})

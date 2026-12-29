@@ -13,7 +13,7 @@ const openmp = join(backend, '.venv/lib/python3.12/site-packages/sklearn/.dylibs
 // Переменная задаётся в самой команде: системная оболочка macOS убирает DYLD_* из окружения.
 const run = `${existsSync(openmp) ? `DYLD_LIBRARY_PATH='${openmp}' ` : ''}'${python}' manage.py`;
 const django = (port: number, service: string) => ({
-  command: `${port === 18022 ? `${run} migrate -v0 && ` : 'sleep 4 && '}${run} runserver --noreload ${port}`,
+  command: `${port === 18022 ? `${run} migrate -v0 && touch '${data}/ready'` : `until [ -f '${data}/ready' ]; do sleep 0.2; done`} && ${run} runserver --noreload ${port}`,
   cwd: backend,
   env: { DATABASE: join(data, 'agrotech.sqlite3'), PARETO_API_URL: service },
   url: `http://127.0.0.1:${port}/api/v1/nitrogen/runs/`,

@@ -25,6 +25,7 @@ export function AdviceView({ run }: { run: Run }) {
           <strong className="text-xl whitespace-nowrap">{percent(loss)}</strong>
         </span>
       </label>
+      <p className={note}>Это в среднем. В отдельный год недобор может быть больше.</p>
       <p>Доза зависит от того, сколько азота усвоит ячмень. Для поля это заранее неизвестно, поэтому сравните, чем обернётся каждая доза.</p>
 
       <div className="overflow-x-auto">
@@ -33,20 +34,20 @@ export function AdviceView({ run }: { run: Run }) {
             В ячейках: недобор урожая и вымывание азота, кг/га. Выделено, для какого усвоения доза подобрана, шаг доз 5 кг/га.
           </caption>
           <thead className="text-right">
-            <tr><th scope="col" rowSpan={2} className="text-left p-2">Азот, кг/га</th><th scope="colgroup" colSpan={3} className="p-2">Если усвоение азота</th></tr>
-            <tr>{choice.plans[0].outcomes.map((o) => <th key={o.theta} scope="col" className="p-2">{UPTAKE[o.theta]}</th>)}</tr>
+            <tr><th scope="col" rowSpan={2} className="text-left p-1 sm:p-2">Азот, кг/га</th><th scope="colgroup" colSpan={3} className="p-1 sm:p-2">Если усвоение азота</th></tr>
+            <tr>{choice.plans[0].outcomes.map((o) => <th key={o.theta} scope="col" className="p-1 sm:p-2">{UPTAKE[o.theta]}</th>)}</tr>
           </thead>
           <tbody>
             {doses.map((dose) => {
               const plan = choice.plans.find((p) => p.dose === dose)!;
               return (
                 <tr key={dose} className="border-t border-[var(--border)] text-right">
-                  <th scope="row" className="text-left p-2">
+                  <th scope="row" className="text-left p-1 sm:p-2">
                     <span className="text-lg">{number(dose)}</span>
                     <span className={`${note} block font-normal`}>{number(urea(dose))}&nbsp;кг карбамида, {number(plan.cost_byn_ha)}&nbsp;BYN</span>
                   </th>
                   {plan.outcomes.map((o) => (
-                    <td key={o.theta} className={`p-2 ${own(o.theta).dose === dose ? 'bg-emerald-100 dark:bg-emerald-950 font-bold' : ''}`}>
+                    <td key={o.theta} className={`p-1 sm:p-2 ${own(o.theta).dose === dose ? 'bg-emerald-100 dark:bg-emerald-950 font-bold' : ''}`}>
                       {percent(o.yield_loss_percent)}
                       {own(o.theta).dose === dose && <span className="sr-only">, доза подобрана для этого усвоения</span>}
                       <span className="block font-normal">{number(o.leached_kg_n_ha, 1)}&nbsp;кг</span>

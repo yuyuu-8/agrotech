@@ -1,26 +1,34 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { asSeason, type Run, type SeasonResult } from './api';
-import { change, day, number } from './texts';
+import { change, day, number, WARNINGS } from './texts';
 import { Limits, note, primary, secondary } from './ui';
 
+/** Проверено только для опорного поля и доз 60 + 10: `coverage` есть лишь у такого расчёта. */
 const COMMENTS = [
-  'Пора решать о подкормке, но погода до этой даты расчётную дозу почти не меняет.',
-  'Уточнение на эту дату статистически не подтверждено.',
-  'К этой дате ожидаемое вымывание уточняется заметно. Дозу изменить уже нельзя, это сведения для учёта.',
+  'Пора решать о подкормке. На опорном поле погода до этой даты расчётную дозу почти не меняла.',
+  'В проверке на опорном поле уточнение на эту дату статистически не подтвердилось.',
+  'На опорном поле в среднем по 36 годам ошибка к этой дате вдвое меньше, но не в каждом году. Дозу изменить уже нельзя, это сведения для учёта.',
 ];
 
 /** Дата сдвигается вперёд по кнопке: будущее показывается только тогда, когда «наступило». */
 export function SeasonView({ run }: { run: Run }) {
   const season = asSeason(run.result);
   const [date, setDate] = useState(0);
+  const today = useRef<HTMLParagraphElement>(null);
+  const studied = season.steps[0].coverage !== null;
+  function go(next: number) {
+    setDate(next);
+    today.current!.focus(); // кнопка под курсором меняется или исчезает
+  }
   const over = date === season.steps.length;
   const scale = 1.05 * Math.max(season.usual.high, season.leached_kg_n_ha, ...season.steps.map((s) => s.high));
 
   return (
     <div className="space-y-4 text-[var(--text-h)]">
-      <p role="status" className="text-lg font-semibold">
+      <p ref={today} tabIndex={-1} role="status" className="text-lg font-semibold">
         {over ? `31 марта ${season.year + 1} года, кампания закончилась` : `Сегодня ${day(season.steps[date].known_until)} ${season.year} года`}
       </p>
+      {!studied && <p><strong>{WARNINGS.SEASON_NOT_STUDIED}</strong></p>}
       <ol className="space-y-4">
         <li>
           <p className={note}>До начала сезона: как в другие годы</p>
@@ -33,17 +41,18 @@ export function SeasonView({ run }: { run: Run }) {
               {change(step.rain_mm - step.usual_rain_mm)} мм к обычному.
             </p>
             <Interval scale={scale} {...step} />
-            <p className={note}>
-              {COMMENTS[i]}
-              {step.coverage !== null && ` В проверке на прошлых годах интервал накрыл итог в ${number(100 * step.coverage)} % лет.`}
-            </p>
+            {step.coverage !== null && (
+              <p className={note}>
+                {COMMENTS[i]} Интервал накрыл итог в {number(100 * step.coverage)}&nbsp;% лет.
+              </p>
+            )}
           </li>
         ))}
         {over && <Outcome season={season} />}
       </ol>
       <div className="flex gap-3">
-        {!over && <button type="button" className={primary} onClick={() => setDate(date + 1)}>{date === season.steps.length - 1 ? 'К концу кампании' : 'К следующей дате'}</button>}
-        {date > 0 && <button type="button" className={secondary} onClick={() => setDate(0)}>С начала сезона</button>}
+        {!over && <button type="button" className={primary} onClick={() => go(date + 1)}>{date === season.steps.length - 1 ? 'К концу кампании' : 'К следующей дате'}</button>}
+        {date > 0 && <button type="button" className={secondary} onClick={() => go(0)}>С начала сезона</button>}
       </div>
       <p className={note}>
         Ожидаемое вымывание за всю кампанию по расчёту модели: до «сегодня» погода этого года, дальше – по очереди погода 35 других лет. Полоса – 80&nbsp;%
@@ -70,12 +79,12 @@ function Outcome({ season }: { season: SeasonResult }) {
 function Interval({ low, high, expected, scale }: { low: number; high: number; expected: number; scale: number }) {
   const at = (value: number) => `${(100 * value) / scale}%`;
   return (
-    <div className="flex items-center gap-4">
+    <div className="sm:flex items-center gap-4 space-y-1">
       <div className="relative h-4 flex-1 rounded bg-slate-200 dark:bg-slate-700" aria-hidden="true">
         <div className="absolute inset-y-0 rounded bg-sky-400 dark:bg-sky-700" style={{ left: at(low), width: at(high - low) }} />
         <div className="absolute -inset-y-1 w-0.5 bg-[var(--text-h)]" style={{ left: at(expected) }} />
       </div>
-      <p className="w-44 text-sm tabular-nums">ожидается {number(expected, 1)}, от {number(low, 1)} до {number(high, 1)} кг/га</p>
+      <p className="sm:w-44 text-sm tabular-nums">ожидается {number(expected, 1)}, от {number(low, 1)} до {number(high, 1)} кг/га</p>
     </div>
   );
 }

@@ -17,7 +17,7 @@ class PlaceSerializer(serializers.Serializer):
 
 class CropSerializer(serializers.Serializer):
     crop = serializers.CharField(max_length=50)
-    field_id = serializers.RegexField(r"^[0-9a-z_.-]{1,40}$", default="reference")
+    field_id = serializers.RegexField(r"^[0-9a-z][0-9a-z_.-]{0,39}$", default="reference")
 
     def validate_crop(self, value: str) -> str:
         if value != SUPPORTED_CROP:
