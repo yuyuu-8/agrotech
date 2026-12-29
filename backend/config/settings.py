@@ -45,7 +45,11 @@ INSTALLED_APPS =[
     'corsheaders',
     
     'agronomy',
+    'dosing',
 ]
+
+# Адрес сервиса дозы азота (pareto-field). Без него вкладка «Доза азота» отключена.
+PARETO_API_URL = os.environ.get('PARETO_API_URL', '').rstrip('/')
 
 MIDDLEWARE =[
     'corsheaders.middleware.CorsMiddleware',

@@ -21,4 +21,5 @@ from django.urls import path, include
 urlpatterns =[
     path('admin/', admin.site.urls),
     path('api/v1/', include('agronomy.urls')),
+    path('api/v1/nitrogen/', include('dosing.urls')),
 ]

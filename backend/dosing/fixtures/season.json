@@ -1,0 +1,68 @@
+{
+ "id": "258eededed5d451fbfd85262c543207b",
+ "params": {
+  "field_id": "reference",
+  "method": "season",
+  "model": "19bcb540925510caeebe266bb55ae49ca6850ede17a8970a609f36ab4d36bb21",
+  "theta": "main",
+  "version": 1,
+  "x1": 60,
+  "x2": 10,
+  "year": 2017
+ },
+ "status": "done",
+ "error": null,
+ "result": {
+  "year": 2017,
+  "yield_kg_ha": 4368.49953493118,
+  "leached_kg_n_ha": 19.007961484717985,
+  "usual": {
+   "expected": 15.439890067200574,
+   "low": 10.069131117015074,
+   "high": 20.521441001527123
+  },
+  "steps": [
+   {
+    "known_until": "2017-05-29",
+    "leached_so_far": 0.6930560517225173,
+    "expected": 14.957788254210422,
+    "low": 8.9773762806197,
+    "high": 20.10252221191209,
+    "coverage": 0.78,
+    "rain_mm": 114.96000000000001,
+    "usual_rain_mm": 127.4482857142857
+   },
+   {
+    "known_until": "2017-07-31",
+    "leached_so_far": 1.0324704453279592,
+    "expected": 12.66001815443478,
+    "low": 9.17297338550941,
+    "high": 16.205740261395118,
+    "coverage": 0.72,
+    "rain_mm": 346.19,
+    "usual_rain_mm": 319.69342857142857
+   },
+   {
+    "known_until": "2017-10-31",
+    "leached_so_far": 3.1952145737630877,
+    "expected": 17.290163810148165,
+    "low": 14.326388301314129,
+    "high": 19.79571040754042,
+    "coverage": 0.78,
+    "rain_mm": 634.61,
+    "usual_rain_mm": 505.52199999999993
+   }
+  ]
+ },
+ "created": "2026-12-29T20:08:29+00:00",
+ "finished": "2026-12-29T20:08:40+00:00",
+ "warnings": [
+  "CALIBRATION_BELARUS_TRIALS",
+  "DROUGHT_LOSS_NOT_VALIDATED",
+  "SEASON_ERROR_INSIDE_MODEL"
+ ],
+ "progress": {
+  "evaluated": 105,
+  "total": 105
+ }
+}

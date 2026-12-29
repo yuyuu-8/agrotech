@@ -1,0 +1,1288 @@
+{
+ "id": "377d1a8edfa747e4bf81263a8bbe8cb8",
+ "params": {
+  "field_id": "reference",
+  "method": "advice",
+  "model": "19bcb540925510caeebe266bb55ae49ca6850ede17a8970a609f36ab4d36bb21",
+  "rule": 2
+ },
+ "status": "done",
+ "error": null,
+ "result": {
+  "years": 36,
+  "max_dose": 120,
+  "largest_yield": [
+   {
+    "theta": "rnup_low",
+    "dose": 90,
+    "yield_kg_ha": 4004.887200503113,
+    "leached_kg_n_ha": 34.6031772117954
+   },
+   {
+    "theta": "main",
+    "dose": 110,
+    "yield_kg_ha": 4436.628134735546,
+    "leached_kg_n_ha": 36.3595668419378
+   },
+   {
+    "theta": "rnup_high",
+    "dose": 120,
+    "yield_kg_ha": 5144.971064994701,
+    "leached_kg_n_ha": 22.44343697507082
+   }
+  ],
+  "choices": [
+   {
+    "yield_loss_percent": 1,
+    "plans": [
+     {
+      "for_theta": "rnup_low",
+      "dose": 70,
+      "cost_byn_ha": 134.19,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3977.4358705447958,
+        "yield_loss_percent": 0.6854457712284323,
+        "leached_kg_n_ha": 21.66219539571896
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4255.429738108464,
+        "yield_loss_percent": 4.084146588902304,
+        "leached_kg_n_ha": 15.571517544719022
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4411.041547005159,
+        "yield_loss_percent": 14.26498825198539,
+        "leached_kg_n_ha": 14.750528103722493
+       }
+      ],
+      "less": {
+       "dose": 65,
+       "yield_loss_percent": 1.5227447950061035,
+       "d_yield_kg_ha": -33.532881433209695,
+       "d_leached_kg_n_ha": -2.406149599253361,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 75,
+       "yield_loss_percent": 0.2559301808323311,
+       "d_yield_kg_ha": 17.201614903938662,
+       "d_leached_kg_n_ha": 2.955358015319156,
+       "d_cost_byn_ha": 7.285000000000025
+      }
+     },
+     {
+      "for_theta": "main",
+      "dose": 85,
+      "cost_byn_ha": 156.04500000000002,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 4004.1257354467953,
+        "yield_loss_percent": 0.019013395838518576,
+        "leached_kg_n_ha": 31.255377719790847
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4399.284187182957,
+        "yield_loss_percent": 0.8417191258427437,
+        "leached_kg_n_ha": 20.621867002503436
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4773.070279151311,
+        "yield_loss_percent": 7.228432991075973,
+        "leached_kg_n_ha": 14.65792136858274
+       }
+      ],
+      "less": {
+       "dose": 80,
+       "yield_loss_percent": 1.5647956101640492,
+       "d_yield_kg_ha": -32.08021473905592,
+       "d_leached_kg_n_ha": -2.3210088898485104,
+       "d_cost_byn_ha": -7.285000000000025
+      },
+      "more": {
+       "dose": 90,
+       "yield_loss_percent": 0.36437391776439343,
+       "d_yield_kg_ha": 21.178031801416182,
+       "d_leached_kg_n_ha": 2.630799314353471,
+       "d_cost_byn_ha": 7.284999999999968
+      }
+     },
+     {
+      "for_theta": "rnup_high",
+      "dose": 110,
+      "cost_byn_ha": 192.47000000000003,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 4004.887200503113,
+        "yield_loss_percent": 0.0,
+        "leached_kg_n_ha": 47.71672706594711
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4436.628134735546,
+        "yield_loss_percent": 0.0,
+        "leached_kg_n_ha": 36.3595668419378
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 5102.161589653074,
+        "yield_loss_percent": 0.8320644528575394,
+        "leached_kg_n_ha": 17.760299974232705
+       }
+      ],
+      "less": {
+       "dose": 105,
+       "yield_loss_percent": 1.5236685300701547,
+       "d_yield_kg_ha": -35.58282965691251,
+       "d_leached_kg_n_ha": -1.3897655417474724,
+       "d_cost_byn_ha": -7.285000000000025
+      },
+      "more": {
+       "dose": 115,
+       "yield_loss_percent": 0.3414385775880713,
+       "d_yield_kg_ha": 25.242559319991415,
+       "d_leached_kg_n_ha": 2.1165908472748,
+       "d_cost_byn_ha": 7.284999999999968
+      }
+     }
+    ],
+    "any_uptake_dose": 110,
+    "least_leaching_reached": false
+   },
+   {
+    "yield_loss_percent": 2,
+    "plans": [
+     {
+      "for_theta": "rnup_low",
+      "dose": 65,
+      "cost_byn_ha": 126.905,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3943.902989111586,
+        "yield_loss_percent": 1.5227447950061035,
+        "leached_kg_n_ha": 19.2560457964656
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4161.481839190569,
+        "yield_loss_percent": 6.20169838871063,
+        "leached_kg_n_ha": 15.29908794099094
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4263.298179451041,
+        "yield_loss_percent": 17.13659560774553,
+        "leached_kg_n_ha": 14.89263913055681
+       }
+      ],
+      "less": {
+       "dose": 60,
+       "yield_loss_percent": 2.6811598235091827,
+       "d_yield_kg_ha": -46.39321520522435,
+       "d_leached_kg_n_ha": -2.088939652450321,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 70,
+       "yield_loss_percent": 0.6854457712284323,
+       "d_yield_kg_ha": 33.532881433209695,
+       "d_leached_kg_n_ha": 2.406149599253361,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "main",
+      "dose": 80,
+      "cost_byn_ha": 148.76,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 4001.3981620560203,
+        "yield_loss_percent": 0.08711951853861422,
+        "leached_kg_n_ha": 27.84943503506071
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4367.203972443901,
+        "yield_loss_percent": 1.5647956101640492,
+        "leached_kg_n_ha": 18.300858112654925
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4665.470072114305,
+        "yield_loss_percent": 9.319799602816413,
+        "leached_kg_n_ha": 14.59259608997127
+       }
+      ],
+      "less": {
+       "dose": 75,
+       "yield_loss_percent": 2.5622397735856617,
+       "d_yield_kg_ha": -44.252888382640776,
+       "d_leached_kg_n_ha": -1.898652147713701,
+       "d_cost_byn_ha": -7.284999999999968
+      },
+      "more": {
+       "dose": 85,
+       "yield_loss_percent": 0.8417191258427437,
+       "d_yield_kg_ha": 32.08021473905592,
+       "d_leached_kg_n_ha": 2.3210088898485104,
+       "d_cost_byn_ha": 7.285000000000025
+      }
+     },
+     {
+      "for_theta": "rnup_high",
+      "dose": 105,
+      "cost_byn_ha": 185.185,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 4004.887200503113,
+        "yield_loss_percent": 0.0,
+        "leached_kg_n_ha": 44.4979905732192
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4436.289796429966,
+        "yield_loss_percent": 0.0076260235319480785,
+        "leached_kg_n_ha": 33.01233655131786
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 5066.578759996161,
+        "yield_loss_percent": 1.5236685300701547,
+        "leached_kg_n_ha": 16.370534432485233
+       }
+      ],
+      "less": {
+       "dose": 100,
+       "yield_loss_percent": 2.5053280245400433,
+       "d_yield_kg_ha": -50.50609694724881,
+       "d_leached_kg_n_ha": -0.8082522338209479,
+       "d_cost_byn_ha": -7.284999999999968
+      },
+      "more": {
+       "dose": 110,
+       "yield_loss_percent": 0.8320644528575394,
+       "d_yield_kg_ha": 35.58282965691251,
+       "d_leached_kg_n_ha": 1.3897655417474724,
+       "d_cost_byn_ha": 7.285000000000025
+      }
+     }
+    ],
+    "any_uptake_dose": 105,
+    "least_leaching_reached": false
+   },
+   {
+    "yield_loss_percent": 3,
+    "plans": [
+     {
+      "for_theta": "rnup_low",
+      "dose": 60,
+      "cost_byn_ha": 119.62,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3897.5097739063617,
+        "yield_loss_percent": 2.6811598235091827,
+        "leached_kg_n_ha": 17.16710614401528
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4048.586064078553,
+        "yield_loss_percent": 8.746328492552891,
+        "leached_kg_n_ha": 15.1227122150217
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4103.390792545406,
+        "yield_loss_percent": 20.244628381605246,
+        "leached_kg_n_ha": 15.048663439636584
+       }
+      ],
+      "less": {
+       "dose": 55,
+       "yield_loss_percent": 4.4854428136485325,
+       "d_yield_kg_ha": -72.2594985329456,
+       "d_leached_kg_n_ha": -1.320149606098532,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 65,
+       "yield_loss_percent": 1.5227447950061035,
+       "d_yield_kg_ha": 46.39321520522435,
+       "d_leached_kg_n_ha": 2.088939652450321,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "main",
+      "dose": 75,
+      "cost_byn_ha": 141.47500000000002,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3994.6374854487344,
+        "yield_loss_percent": 0.2559301808323311,
+        "leached_kg_n_ha": 24.617553411038116
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4322.95108406126,
+        "yield_loss_percent": 2.5622397735856617,
+        "leached_kg_n_ha": 16.402205964941224
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4545.118199796002,
+        "yield_loss_percent": 11.659013386488636,
+        "leached_kg_n_ha": 14.638708255298894
+       }
+      ],
+      "less": {
+       "dose": 70,
+       "yield_loss_percent": 4.084146588902304,
+       "d_yield_kg_ha": -67.52134595279585,
+       "d_leached_kg_n_ha": -0.8306884202222022,
+       "d_cost_byn_ha": -7.285000000000025
+      },
+      "more": {
+       "dose": 80,
+       "yield_loss_percent": 1.5647956101640492,
+       "d_yield_kg_ha": 44.252888382640776,
+       "d_leached_kg_n_ha": 1.898652147713701,
+       "d_cost_byn_ha": 7.284999999999968
+      }
+     },
+     {
+      "for_theta": "rnup_high",
+      "dose": 100,
+      "cost_byn_ha": 177.90000000000003,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 4004.887200503113,
+        "yield_loss_percent": 0.0,
+        "leached_kg_n_ha": 41.25050674732927
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4434.239939318721,
+        "yield_loss_percent": 0.05382906442231716,
+        "leached_kg_n_ha": 29.619756977343588
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 5016.072663048913,
+        "yield_loss_percent": 2.5053280245400433,
+        "leached_kg_n_ha": 15.562282198664285
+       }
+      ],
+      "less": {
+       "dose": 95,
+       "yield_loss_percent": 3.7996117186896883,
+       "d_yield_kg_ha": -66.59052156294365,
+       "d_leached_kg_n_ha": -0.3857469005819638,
+       "d_cost_byn_ha": -7.285000000000025
+      },
+      "more": {
+       "dose": 105,
+       "yield_loss_percent": 1.5236685300701547,
+       "d_yield_kg_ha": 50.50609694724881,
+       "d_leached_kg_n_ha": 0.8082522338209479,
+       "d_cost_byn_ha": 7.284999999999968
+      }
+     }
+    ],
+    "any_uptake_dose": 100,
+    "least_leaching_reached": false
+   },
+   {
+    "yield_loss_percent": 4,
+    "plans": [
+     {
+      "for_theta": "rnup_low",
+      "dose": 60,
+      "cost_byn_ha": 119.62,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3897.5097739063617,
+        "yield_loss_percent": 2.6811598235091827,
+        "leached_kg_n_ha": 17.16710614401528
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4048.586064078553,
+        "yield_loss_percent": 8.746328492552891,
+        "leached_kg_n_ha": 15.1227122150217
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4103.390792545406,
+        "yield_loss_percent": 20.244628381605246,
+        "leached_kg_n_ha": 15.048663439636584
+       }
+      ],
+      "less": {
+       "dose": 55,
+       "yield_loss_percent": 4.4854428136485325,
+       "d_yield_kg_ha": -72.2594985329456,
+       "d_leached_kg_n_ha": -1.320149606098532,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 65,
+       "yield_loss_percent": 1.5227447950061035,
+       "d_yield_kg_ha": 46.39321520522435,
+       "d_leached_kg_n_ha": 2.088939652450321,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "main",
+      "dose": 70,
+      "cost_byn_ha": 134.19,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3977.4358705447958,
+        "yield_loss_percent": 0.6854457712284323,
+        "leached_kg_n_ha": 21.66219539571896
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4255.429738108464,
+        "yield_loss_percent": 4.084146588902304,
+        "leached_kg_n_ha": 15.571517544719022
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4411.041547005159,
+        "yield_loss_percent": 14.26498825198539,
+        "leached_kg_n_ha": 14.750528103722493
+       }
+      ],
+      "less": {
+       "dose": 65,
+       "yield_loss_percent": 6.20169838871063,
+       "d_yield_kg_ha": -93.94789891789515,
+       "d_leached_kg_n_ha": -0.27242960372808156,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 75,
+       "yield_loss_percent": 2.5622397735856617,
+       "d_yield_kg_ha": 67.52134595279585,
+       "d_leached_kg_n_ha": 0.8306884202222022,
+       "d_cost_byn_ha": 7.285000000000025
+      }
+     },
+     {
+      "for_theta": "rnup_high",
+      "dose": 95,
+      "cost_byn_ha": 170.615,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 4004.887200503113,
+        "yield_loss_percent": 0.0,
+        "leached_kg_n_ha": 37.966190335219814
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4430.49048472912,
+        "yield_loss_percent": 0.13834042024781779,
+        "leached_kg_n_ha": 26.28580017308755
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4949.482141485969,
+        "yield_loss_percent": 3.7996117186896883,
+        "leached_kg_n_ha": 15.176535298082321
+       }
+      ],
+      "less": {
+       "dose": 90,
+       "yield_loss_percent": 5.3760953168098595,
+       "d_yield_kg_ha": -81.10962496767024,
+       "d_leached_kg_n_ha": -0.3369642999390443,
+       "d_cost_byn_ha": -7.285000000000025
+      },
+      "more": {
+       "dose": 100,
+       "yield_loss_percent": 2.5053280245400433,
+       "d_yield_kg_ha": 66.59052156294365,
+       "d_leached_kg_n_ha": 0.3857469005819638,
+       "d_cost_byn_ha": 7.285000000000025
+      }
+     }
+    ],
+    "any_uptake_dose": 95,
+    "least_leaching_reached": false
+   },
+   {
+    "yield_loss_percent": 5,
+    "plans": [
+     {
+      "for_theta": "rnup_low",
+      "dose": 55,
+      "cost_byn_ha": 112.33500000000001,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3825.250275373416,
+        "yield_loss_percent": 4.4854428136485325,
+        "leached_kg_n_ha": 15.846956537916746
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 3918.514000221023,
+        "yield_loss_percent": 11.678105957496632,
+        "leached_kg_n_ha": 15.083436306889613
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 3932.6902303719066,
+        "yield_loss_percent": 23.562442223842574,
+        "leached_kg_n_ha": 15.245980061479495
+       }
+      ],
+      "less": {
+       "dose": 50,
+       "yield_loss_percent": 7.143661099326703,
+       "d_yield_kg_ha": -106.45864388455811,
+       "d_leached_kg_n_ha": -0.2469940228087939,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 60,
+       "yield_loss_percent": 2.6811598235091827,
+       "d_yield_kg_ha": 72.2594985329456,
+       "d_leached_kg_n_ha": 1.320149606098532,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "main",
+      "dose": 70,
+      "cost_byn_ha": 134.19,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3977.4358705447958,
+        "yield_loss_percent": 0.6854457712284323,
+        "leached_kg_n_ha": 21.66219539571896
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4255.429738108464,
+        "yield_loss_percent": 4.084146588902304,
+        "leached_kg_n_ha": 15.571517544719022
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4411.041547005159,
+        "yield_loss_percent": 14.26498825198539,
+        "leached_kg_n_ha": 14.750528103722493
+       }
+      ],
+      "less": {
+       "dose": 65,
+       "yield_loss_percent": 6.20169838871063,
+       "d_yield_kg_ha": -93.94789891789515,
+       "d_leached_kg_n_ha": -0.27242960372808156,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 75,
+       "yield_loss_percent": 2.5622397735856617,
+       "d_yield_kg_ha": 67.52134595279585,
+       "d_leached_kg_n_ha": 0.8306884202222022,
+       "d_cost_byn_ha": 7.285000000000025
+      }
+     },
+     {
+      "for_theta": "rnup_high",
+      "dose": 95,
+      "cost_byn_ha": 170.615,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 4004.887200503113,
+        "yield_loss_percent": 0.0,
+        "leached_kg_n_ha": 37.966190335219814
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4430.49048472912,
+        "yield_loss_percent": 0.13834042024781779,
+        "leached_kg_n_ha": 26.28580017308755
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4949.482141485969,
+        "yield_loss_percent": 3.7996117186896883,
+        "leached_kg_n_ha": 15.176535298082321
+       }
+      ],
+      "less": {
+       "dose": 90,
+       "yield_loss_percent": 5.3760953168098595,
+       "d_yield_kg_ha": -81.10962496767024,
+       "d_leached_kg_n_ha": -0.3369642999390443,
+       "d_cost_byn_ha": -7.285000000000025
+      },
+      "more": {
+       "dose": 100,
+       "yield_loss_percent": 2.5053280245400433,
+       "d_yield_kg_ha": 66.59052156294365,
+       "d_leached_kg_n_ha": 0.3857469005819638,
+       "d_cost_byn_ha": 7.285000000000025
+      }
+     }
+    ],
+    "any_uptake_dose": 95,
+    "least_leaching_reached": true
+   },
+   {
+    "yield_loss_percent": 6,
+    "plans": [
+     {
+      "for_theta": "rnup_low",
+      "dose": 55,
+      "cost_byn_ha": 112.33500000000001,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3825.250275373416,
+        "yield_loss_percent": 4.4854428136485325,
+        "leached_kg_n_ha": 15.846956537916746
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 3918.514000221023,
+        "yield_loss_percent": 11.678105957496632,
+        "leached_kg_n_ha": 15.083436306889613
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 3932.6902303719066,
+        "yield_loss_percent": 23.562442223842574,
+        "leached_kg_n_ha": 15.245980061479495
+       }
+      ],
+      "less": {
+       "dose": 50,
+       "yield_loss_percent": 7.143661099326703,
+       "d_yield_kg_ha": -106.45864388455811,
+       "d_leached_kg_n_ha": -0.2469940228087939,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 60,
+       "yield_loss_percent": 2.6811598235091827,
+       "d_yield_kg_ha": 72.2594985329456,
+       "d_leached_kg_n_ha": 1.320149606098532,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "main",
+      "dose": 65,
+      "cost_byn_ha": 126.905,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3943.902989111586,
+        "yield_loss_percent": 1.5227447950061035,
+        "leached_kg_n_ha": 19.2560457964656
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4161.481839190569,
+        "yield_loss_percent": 6.20169838871063,
+        "leached_kg_n_ha": 15.29908794099094
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4263.298179451041,
+        "yield_loss_percent": 17.13659560774553,
+        "leached_kg_n_ha": 14.89263913055681
+       }
+      ],
+      "less": {
+       "dose": 60,
+       "yield_loss_percent": 8.746328492552891,
+       "d_yield_kg_ha": -112.89577511201605,
+       "d_leached_kg_n_ha": -0.17637572596924045,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 70,
+       "yield_loss_percent": 4.084146588902304,
+       "d_yield_kg_ha": 93.94789891789515,
+       "d_leached_kg_n_ha": 0.27242960372808156,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "rnup_high",
+      "dose": 90,
+      "cost_byn_ha": 163.32999999999998,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 4004.887200503113,
+        "yield_loss_percent": 0.0,
+        "leached_kg_n_ha": 34.6031772117954
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4420.462218984373,
+        "yield_loss_percent": 0.36437391776439343,
+        "leached_kg_n_ha": 23.252666316856907
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4868.372516518299,
+        "yield_loss_percent": 5.3760953168098595,
+        "leached_kg_n_ha": 14.839570998143277
+       }
+      ],
+      "less": {
+       "dose": 85,
+       "yield_loss_percent": 7.228432991075973,
+       "d_yield_kg_ha": -95.30223736698736,
+       "d_leached_kg_n_ha": -0.1816496295605372,
+       "d_cost_byn_ha": -7.284999999999968
+      },
+      "more": {
+       "dose": 95,
+       "yield_loss_percent": 3.7996117186896883,
+       "d_yield_kg_ha": 81.10962496767024,
+       "d_leached_kg_n_ha": 0.3369642999390443,
+       "d_cost_byn_ha": 7.285000000000025
+      }
+     }
+    ],
+    "any_uptake_dose": 90,
+    "least_leaching_reached": true
+   },
+   {
+    "yield_loss_percent": 7,
+    "plans": [
+     {
+      "for_theta": "rnup_low",
+      "dose": 50,
+      "cost_byn_ha": 105.05000000000001,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3718.791631488858,
+        "yield_loss_percent": 7.143661099326703,
+        "leached_kg_n_ha": 15.599962515107952
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 3766.704424499884,
+        "yield_loss_percent": 15.099839109585279,
+        "leached_kg_n_ha": 15.266816930393983
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 3750.1373240919347,
+        "yield_loss_percent": 27.110623622218622,
+        "leached_kg_n_ha": 15.503005698967236
+       }
+      ],
+      "less": {
+       "dose": 45,
+       "yield_loss_percent": 10.43641261359518,
+       "d_yield_kg_ha": -131.87098393931092,
+       "d_leached_kg_n_ha": -0.12838900208215165,
+       "d_cost_byn_ha": -7.285000000000011
+      },
+      "more": {
+       "dose": 55,
+       "yield_loss_percent": 4.4854428136485325,
+       "d_yield_kg_ha": 106.45864388455811,
+       "d_leached_kg_n_ha": 0.2469940228087939,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "main",
+      "dose": 65,
+      "cost_byn_ha": 126.905,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3943.902989111586,
+        "yield_loss_percent": 1.5227447950061035,
+        "leached_kg_n_ha": 19.2560457964656
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4161.481839190569,
+        "yield_loss_percent": 6.20169838871063,
+        "leached_kg_n_ha": 15.29908794099094
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4263.298179451041,
+        "yield_loss_percent": 17.13659560774553,
+        "leached_kg_n_ha": 14.89263913055681
+       }
+      ],
+      "less": {
+       "dose": 60,
+       "yield_loss_percent": 8.746328492552891,
+       "d_yield_kg_ha": -112.89577511201605,
+       "d_leached_kg_n_ha": -0.17637572596924045,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 70,
+       "yield_loss_percent": 4.084146588902304,
+       "d_yield_kg_ha": 93.94789891789515,
+       "d_leached_kg_n_ha": 0.27242960372808156,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "rnup_high",
+      "dose": 90,
+      "cost_byn_ha": 163.32999999999998,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 4004.887200503113,
+        "yield_loss_percent": 0.0,
+        "leached_kg_n_ha": 34.6031772117954
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4420.462218984373,
+        "yield_loss_percent": 0.36437391776439343,
+        "leached_kg_n_ha": 23.252666316856907
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4868.372516518299,
+        "yield_loss_percent": 5.3760953168098595,
+        "leached_kg_n_ha": 14.839570998143277
+       }
+      ],
+      "less": {
+       "dose": 85,
+       "yield_loss_percent": 7.228432991075973,
+       "d_yield_kg_ha": -95.30223736698736,
+       "d_leached_kg_n_ha": -0.1816496295605372,
+       "d_cost_byn_ha": -7.284999999999968
+      },
+      "more": {
+       "dose": 95,
+       "yield_loss_percent": 3.7996117186896883,
+       "d_yield_kg_ha": 81.10962496767024,
+       "d_leached_kg_n_ha": 0.3369642999390443,
+       "d_cost_byn_ha": 7.285000000000025
+      }
+     }
+    ],
+    "any_uptake_dose": 90,
+    "least_leaching_reached": true
+   },
+   {
+    "yield_loss_percent": 8,
+    "plans": [
+     {
+      "for_theta": "rnup_low",
+      "dose": 50,
+      "cost_byn_ha": 105.05000000000001,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3718.791631488858,
+        "yield_loss_percent": 7.143661099326703,
+        "leached_kg_n_ha": 15.599962515107952
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 3766.704424499884,
+        "yield_loss_percent": 15.099839109585279,
+        "leached_kg_n_ha": 15.266816930393983
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 3750.1373240919347,
+        "yield_loss_percent": 27.110623622218622,
+        "leached_kg_n_ha": 15.503005698967236
+       }
+      ],
+      "less": {
+       "dose": 45,
+       "yield_loss_percent": 10.43641261359518,
+       "d_yield_kg_ha": -131.87098393931092,
+       "d_leached_kg_n_ha": -0.12838900208215165,
+       "d_cost_byn_ha": -7.285000000000011
+      },
+      "more": {
+       "dose": 55,
+       "yield_loss_percent": 4.4854428136485325,
+       "d_yield_kg_ha": 106.45864388455811,
+       "d_leached_kg_n_ha": 0.2469940228087939,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "main",
+      "dose": 65,
+      "cost_byn_ha": 126.905,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3943.902989111586,
+        "yield_loss_percent": 1.5227447950061035,
+        "leached_kg_n_ha": 19.2560457964656
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4161.481839190569,
+        "yield_loss_percent": 6.20169838871063,
+        "leached_kg_n_ha": 15.29908794099094
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4263.298179451041,
+        "yield_loss_percent": 17.13659560774553,
+        "leached_kg_n_ha": 14.89263913055681
+       }
+      ],
+      "less": {
+       "dose": 60,
+       "yield_loss_percent": 8.746328492552891,
+       "d_yield_kg_ha": -112.89577511201605,
+       "d_leached_kg_n_ha": -0.17637572596924045,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 70,
+       "yield_loss_percent": 4.084146588902304,
+       "d_yield_kg_ha": 93.94789891789515,
+       "d_leached_kg_n_ha": 0.27242960372808156,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "rnup_high",
+      "dose": 85,
+      "cost_byn_ha": 156.04500000000002,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 4004.1257354467953,
+        "yield_loss_percent": 0.019013395838518576,
+        "leached_kg_n_ha": 31.255377719790847
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4399.284187182957,
+        "yield_loss_percent": 0.8417191258427437,
+        "leached_kg_n_ha": 20.621867002503436
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4773.070279151311,
+        "yield_loss_percent": 7.228432991075973,
+        "leached_kg_n_ha": 14.65792136858274
+       }
+      ],
+      "less": {
+       "dose": 80,
+       "yield_loss_percent": 9.319799602816413,
+       "d_yield_kg_ha": -107.60020703700593,
+       "d_leached_kg_n_ha": -0.06532527861146953,
+       "d_cost_byn_ha": -7.285000000000025
+      },
+      "more": {
+       "dose": 90,
+       "yield_loss_percent": 5.3760953168098595,
+       "d_yield_kg_ha": 95.30223736698736,
+       "d_leached_kg_n_ha": 0.1816496295605372,
+       "d_cost_byn_ha": 7.284999999999968
+      }
+     }
+    ],
+    "any_uptake_dose": 85,
+    "least_leaching_reached": true
+   },
+   {
+    "yield_loss_percent": 9,
+    "plans": [
+     {
+      "for_theta": "rnup_low",
+      "dose": 50,
+      "cost_byn_ha": 105.05000000000001,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3718.791631488858,
+        "yield_loss_percent": 7.143661099326703,
+        "leached_kg_n_ha": 15.599962515107952
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 3766.704424499884,
+        "yield_loss_percent": 15.099839109585279,
+        "leached_kg_n_ha": 15.266816930393983
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 3750.1373240919347,
+        "yield_loss_percent": 27.110623622218622,
+        "leached_kg_n_ha": 15.503005698967236
+       }
+      ],
+      "less": {
+       "dose": 45,
+       "yield_loss_percent": 10.43641261359518,
+       "d_yield_kg_ha": -131.87098393931092,
+       "d_leached_kg_n_ha": -0.12838900208215165,
+       "d_cost_byn_ha": -7.285000000000011
+      },
+      "more": {
+       "dose": 55,
+       "yield_loss_percent": 4.4854428136485325,
+       "d_yield_kg_ha": 106.45864388455811,
+       "d_leached_kg_n_ha": 0.2469940228087939,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "main",
+      "dose": 60,
+      "cost_byn_ha": 119.62,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3897.5097739063617,
+        "yield_loss_percent": 2.6811598235091827,
+        "leached_kg_n_ha": 17.16710614401528
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4048.586064078553,
+        "yield_loss_percent": 8.746328492552891,
+        "leached_kg_n_ha": 15.1227122150217
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4103.390792545406,
+        "yield_loss_percent": 20.244628381605246,
+        "leached_kg_n_ha": 15.048663439636584
+       }
+      ],
+      "less": {
+       "dose": 55,
+       "yield_loss_percent": 11.678105957496632,
+       "d_yield_kg_ha": -130.07206385753034,
+       "d_leached_kg_n_ha": -0.03927590813208681,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 65,
+       "yield_loss_percent": 6.20169838871063,
+       "d_yield_kg_ha": 112.89577511201605,
+       "d_leached_kg_n_ha": 0.17637572596924045,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "rnup_high",
+      "dose": 85,
+      "cost_byn_ha": 156.04500000000002,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 4004.1257354467953,
+        "yield_loss_percent": 0.019013395838518576,
+        "leached_kg_n_ha": 31.255377719790847
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4399.284187182957,
+        "yield_loss_percent": 0.8417191258427437,
+        "leached_kg_n_ha": 20.621867002503436
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4773.070279151311,
+        "yield_loss_percent": 7.228432991075973,
+        "leached_kg_n_ha": 14.65792136858274
+       }
+      ],
+      "less": {
+       "dose": 80,
+       "yield_loss_percent": 9.319799602816413,
+       "d_yield_kg_ha": -107.60020703700593,
+       "d_leached_kg_n_ha": -0.06532527861146953,
+       "d_cost_byn_ha": -7.285000000000025
+      },
+      "more": {
+       "dose": 90,
+       "yield_loss_percent": 5.3760953168098595,
+       "d_yield_kg_ha": 95.30223736698736,
+       "d_leached_kg_n_ha": 0.1816496295605372,
+       "d_cost_byn_ha": 7.284999999999968
+      }
+     }
+    ],
+    "any_uptake_dose": 85,
+    "least_leaching_reached": true
+   },
+   {
+    "yield_loss_percent": 10,
+    "plans": [
+     {
+      "for_theta": "rnup_low",
+      "dose": 50,
+      "cost_byn_ha": 105.05000000000001,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3718.791631488858,
+        "yield_loss_percent": 7.143661099326703,
+        "leached_kg_n_ha": 15.599962515107952
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 3766.704424499884,
+        "yield_loss_percent": 15.099839109585279,
+        "leached_kg_n_ha": 15.266816930393983
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 3750.1373240919347,
+        "yield_loss_percent": 27.110623622218622,
+        "leached_kg_n_ha": 15.503005698967236
+       }
+      ],
+      "less": {
+       "dose": 45,
+       "yield_loss_percent": 10.43641261359518,
+       "d_yield_kg_ha": -131.87098393931092,
+       "d_leached_kg_n_ha": -0.12838900208215165,
+       "d_cost_byn_ha": -7.285000000000011
+      },
+      "more": {
+       "dose": 55,
+       "yield_loss_percent": 4.4854428136485325,
+       "d_yield_kg_ha": 106.45864388455811,
+       "d_leached_kg_n_ha": 0.2469940228087939,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "main",
+      "dose": 60,
+      "cost_byn_ha": 119.62,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 3897.5097739063617,
+        "yield_loss_percent": 2.6811598235091827,
+        "leached_kg_n_ha": 17.16710614401528
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4048.586064078553,
+        "yield_loss_percent": 8.746328492552891,
+        "leached_kg_n_ha": 15.1227122150217
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4103.390792545406,
+        "yield_loss_percent": 20.244628381605246,
+        "leached_kg_n_ha": 15.048663439636584
+       }
+      ],
+      "less": {
+       "dose": 55,
+       "yield_loss_percent": 11.678105957496632,
+       "d_yield_kg_ha": -130.07206385753034,
+       "d_leached_kg_n_ha": -0.03927590813208681,
+       "d_cost_byn_ha": -7.284999999999997
+      },
+      "more": {
+       "dose": 65,
+       "yield_loss_percent": 6.20169838871063,
+       "d_yield_kg_ha": 112.89577511201605,
+       "d_leached_kg_n_ha": 0.17637572596924045,
+       "d_cost_byn_ha": 7.284999999999997
+      }
+     },
+     {
+      "for_theta": "rnup_high",
+      "dose": 80,
+      "cost_byn_ha": 148.76,
+      "outcomes": [
+       {
+        "theta": "rnup_low",
+        "yield_kg_ha": 4001.3981620560203,
+        "yield_loss_percent": 0.08711951853861422,
+        "leached_kg_n_ha": 27.84943503506071
+       },
+       {
+        "theta": "main",
+        "yield_kg_ha": 4367.203972443901,
+        "yield_loss_percent": 1.5647956101640492,
+        "leached_kg_n_ha": 18.300858112654925
+       },
+       {
+        "theta": "rnup_high",
+        "yield_kg_ha": 4665.470072114305,
+        "yield_loss_percent": 9.319799602816413,
+        "leached_kg_n_ha": 14.59259608997127
+       }
+      ],
+      "less": {
+       "dose": 75,
+       "yield_loss_percent": 11.659013386488636,
+       "d_yield_kg_ha": -120.35187231830332,
+       "d_leached_kg_n_ha": 0.04611216532762441,
+       "d_cost_byn_ha": -7.284999999999968
+      },
+      "more": {
+       "dose": 85,
+       "yield_loss_percent": 7.228432991075973,
+       "d_yield_kg_ha": 107.60020703700593,
+       "d_leached_kg_n_ha": 0.06532527861146953,
+       "d_cost_byn_ha": 7.285000000000025
+      }
+     }
+    ],
+    "any_uptake_dose": 80,
+    "least_leaching_reached": true
+   }
+  ]
+ },
+ "created": "2026-12-29T20:08:29+00:00",
+ "finished": "2026-12-29T20:08:29+00:00",
+ "warnings": [
+  "CALIBRATION_BELARUS_TRIALS",
+  "DROUGHT_LOSS_NOT_VALIDATED",
+  "ADVICE_DOSE_LIMIT"
+ ],
+ "progress": {
+  "evaluated": 2700,
+  "total": 2700
+ }
+}

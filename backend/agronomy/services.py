@@ -1,9 +1,12 @@
+import logging
 import os
 import joblib
 import pandas as pd
 import numpy as np
 import xgboost as xgb
 import shap
+
+log = logging.getLogger(__name__)
 
 class FertilizerMLService:
     _model = None
@@ -14,24 +17,22 @@ class FertilizerMLService:
 
     @classmethod
     def load_model(cls):
-        """Загрузка артефактов при старте Django"""
+        """Загрузка артефактов при первом запросе. Поля заполняются, только если загрузилось всё:
+        иначе следующий запрос работал бы с моделью без объяснений."""
         base_path = os.path.join(os.path.dirname(__file__), 'ml_models')
-        
         try:
-            cls._preprocessor = joblib.load(os.path.join(base_path, 'preprocessor.joblib'))
-            cls._target_le = joblib.load(os.path.join(base_path, 'target_le.joblib'))
-            
-            cls._model = xgb.XGBClassifier()
-            cls._model.load_model(os.path.join(base_path, 'model.json'))
-            
-            cls._explainer = shap.TreeExplainer(cls._model)
-            
-            cat_features = cls._preprocessor.named_transformers_['cat'].get_feature_names_out()
-            num_features = cls._preprocessor.named_transformers_['num'].feature_names_in_
-            cls._feature_names = list(num_features) + list(cat_features)
-            print("--- FertilizerMLService: Модель успешно загружена ---")
-        except Exception as e:
-            print(f"--- FertilizerMLService: Ошибка загрузки модели: {e} ---")
+            preprocessor = joblib.load(os.path.join(base_path, 'preprocessor.joblib'))
+            target_le = joblib.load(os.path.join(base_path, 'target_le.joblib'))
+            model = xgb.XGBClassifier()
+            model.load_model(os.path.join(base_path, 'model.json'))
+            explainer = shap.TreeExplainer(model)
+        except Exception:
+            log.exception("Не удалось загрузить модель подбора удобрения")
+            raise
+        cat_features = preprocessor.named_transformers_['cat'].get_feature_names_out()
+        num_features = preprocessor.named_transformers_['num'].feature_names_in_
+        cls._feature_names = list(num_features) + list(cat_features)
+        cls._preprocessor, cls._target_le, cls._explainer, cls._model = preprocessor, target_le, explainer, model
 
     @classmethod
     def predict(cls, data: dict) -> dict:
@@ -49,7 +50,8 @@ class FertilizerMLService:
             'Phosphorus': data.get('phosphorus'),
             'pH_Level': data.get('ph'),
             'Rainfall': data.get('rainfall'),
-            'Previous_Crop': data.get('previousCrop', 'None'),
+            # При обучении pandas прочитал «None» как пропуск, и категория называется nan.
+            'Previous_Crop': np.nan if data.get('previousCrop', 'None') == 'None' else data['previousCrop'],
             'Season': data.get('season', 'Summer'),
             'Field_Orientation': data.get('fieldOrientation', 'Flat')
         }])

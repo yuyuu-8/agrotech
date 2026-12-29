@@ -1,13 +1,20 @@
+import { useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { PredictionForm } from './components/PredictionForm';
 import { ResultView } from './components/ResultView';
 import { useFertilizerPrediction } from './hooks/useFertilizerPrediction';
+import { NitrogenPage } from './nitrogen/NitrogenPage';
+import { secondary } from './nitrogen/ui';
 import { Leaf } from 'lucide-react';
 
 const queryClient = new QueryClient();
 
 const DashboardCore = () => {
-  const { mutate, data, isPending } = useFertilizerPrediction();
+  const { mutate, data, isPending, variables } = useFertilizerPrediction();
+  const [tab, setTab] = useState<'fertilizer' | 'nitrogen'>('fertilizer');
+  const crop = variables?.cropType ?? null;
+  const tabClass = (name: typeof tab) =>
+    `px-4 py-2 font-medium border-b-2 ${tab === name ? 'border-emerald-600 text-slate-900' : 'border-transparent text-slate-600'}`;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-12">
@@ -17,6 +24,13 @@ const DashboardCore = () => {
       </header>
 
       <main className="max-w-5xl mx-auto mt-8 px-4">
+        <nav className="mb-6 flex gap-2 border-b border-slate-200">
+          <button type="button" className={tabClass('fertilizer')} aria-current={tab === 'fertilizer' ? 'page' : undefined} onClick={() => setTab('fertilizer')}>Подбор удобрения</button>
+          <button type="button" className={tabClass('nitrogen')} aria-current={tab === 'nitrogen' ? 'page' : undefined} onClick={() => setTab('nitrogen')}>Доза азота</button>
+        </nav>
+
+        {tab === 'nitrogen' && <NitrogenPage key={crop} crop={crop} />}
+        <div hidden={tab !== 'fertilizer'}>
         <div className="mb-6 flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold text-slate-800">Fertilizer Recommendation AI</h2>
@@ -32,8 +46,15 @@ const DashboardCore = () => {
         {data && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 ease-out">
             <ResultView result={data} />
+            <p className="mt-4 text-sm text-slate-600">
+              Подбор удобрения – учебная модель: она обучена на расширенном наборе данных и на полевых опытах не проверена.
+            </p>
+            {crop === 'Barley' && (
+              <button type="button" className={`${secondary} mt-3`} onClick={() => setTab('nitrogen')}>Рассчитать дозу азота для ячменя</button>
+            )}
           </div>
         )}
+        </div>
       </main>
     </div>
   );

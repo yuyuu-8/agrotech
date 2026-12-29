@@ -1,0 +1,23 @@
+{
+ "crop": "spring barley",
+ "max_x1": 120,
+ "max_x2": 60,
+ "step": 5,
+ "topdress_day": 35,
+ "first_year": 1990,
+ "last_year": 2025,
+ "price_n_byn_kg": 1.457,
+ "pass_cost_byn_ha": 32.2,
+ "engine": {
+  "optima_moo/sim.py": "2fc1108384cf3081",
+  "optima_moo/soil.py": "e7871eba63d092cf",
+  "optima_moo/snomin_fix.py": "ee96fa4dbd2e6afa",
+  "optima_moo/pedotransfer.py": "a0af23906071526b",
+  "optima_moo/vangenuchten.py": "22761b3274742431",
+  "optima_moo/Wofost81_NWLP_MLWB_SNOMIN_fixed.conf": "8ecc72313993df20",
+  "optima_moo/problem.py": "99e90872deaf8f31",
+  "optima_moo/metrics.py": "dff602bd91397769",
+  "optima_moo/optimize.py": "9d37c3dac234a53d"
+ },
+ "engine_matches_lock": true
+}
