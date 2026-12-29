@@ -14,7 +14,7 @@ class ServiceError(APIException):
 
     def __init__(self, status: int, code: str, message: str):
         self.status_code = status
-        super().__init__(dict(code=code, message=message))
+        super().__init__(dict(detail=dict(code=code, message=message)))
         self.code = code
 
 

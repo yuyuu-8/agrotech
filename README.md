@@ -34,6 +34,27 @@
 
 ---
 
+## 🌱 Доза азота
+
+Вкладка «Доза азота» рассчитывает дозу для ярового ячменя и показывает прошлый сезон по шагам. Расчёт выполняет отдельный сервис [pareto-field](https://github.com/yuyuu-8/pareto-field) на модели роста WOFOST 8.1; AgroTech обращается к нему по HTTP и хранит историю у себя.
+
+```bash
+# 1. сервис дозы азота (порт 8010)
+cd pareto-field/api && uv run python -m pareto_field
+# 2. сервер AgroTech
+cd backend && python -m venv .venv && .venv/bin/pip install -r requirements.txt   # macOS: brew install libomp
+.venv/bin/python manage.py migrate
+PARETO_API_URL=http://127.0.0.1:8010 .venv/bin/python manage.py runserver 8000
+# 3. сайт
+cd agtech-app && npm ci && npm run dev
+```
+
+Без `PARETO_API_URL` вкладка отключена, остальное работает как обычно. Аутентификации между серверами нет: сервис дозы должен быть доступен только серверу AgroTech.
+
+Тесты: `python manage.py test` в `backend`, `npm run e2e` в `agtech-app` (нужны Chrome и папка `pareto-field` рядом с репозиторием).
+
+---
+
 ## 🛠 Технологический стек
 
 **Фронтенд:**

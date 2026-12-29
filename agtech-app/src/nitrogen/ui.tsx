@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { api, NitrogenError, type Run } from './api';
 import { number, STATUS, WARNINGS } from './texts';
 
@@ -32,6 +32,10 @@ export function RunView({ id, onRestart, children }: { id: string; onRestart?: (
     retry: 2,
   });
   const stop = useMutation({ mutationFn: () => api.stop(id), onSuccess: (stopped) => client.setQueryData(['nitrogen-run', id], stopped) });
+  const status = run?.status;
+  useEffect(() => {
+    void client.invalidateQueries({ queryKey: ['nitrogen-history'] }); // в истории тот же расчёт
+  }, [client, status]);
   const missing = error instanceof NitrogenError && error.code === 'UNAVAILABLE' ? null : error;
 
   if (run?.status === 'done') return children(run);

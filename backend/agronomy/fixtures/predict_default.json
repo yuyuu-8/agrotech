@@ -1,0 +1,87 @@
+{
+ "recommended_fertilizer": "20-20",
+ "confidence": 0.77,
+ "insight_message": "Основной фактор влияния: Nitrogen",
+ "shap_values": [
+  {
+   "feature": "Nitrogen",
+   "impact": 1.3405
+  },
+  {
+   "feature": "Rainfall",
+   "impact": 0.297
+  },
+  {
+   "feature": "Humidity",
+   "impact": 0.2699
+  },
+  {
+   "feature": "pH_Level",
+   "impact": 0.2539
+  },
+  {
+   "feature": "Phosphorus",
+   "impact": 0.1876
+  },
+  {
+   "feature": "Potassium",
+   "impact": 0.1155
+  },
+  {
+   "feature": "Crop Type_Wheat",
+   "impact": 0.0648
+  },
+  {
+   "feature": "Previous_Crop_Cereals",
+   "impact": 0.0236
+  },
+  {
+   "feature": "Temperature",
+   "impact": 0.0234
+  },
+  {
+   "feature": "Crop Type_Cotton",
+   "impact": 0.0221
+  },
+  {
+   "feature": "Moisture",
+   "impact": 0.0205
+  },
+  {
+   "feature": "Soil Type_Loamy",
+   "impact": -0.0188
+  },
+  {
+   "feature": "Season_Autumn",
+   "impact": 0.0179
+  },
+  {
+   "feature": "Soil Type_Sandy",
+   "impact": 0.0149
+  },
+  {
+   "feature": "Crop Type_Barley",
+   "impact": 0.0119
+  },
+  {
+   "feature": "Crop Type_Pulses",
+   "impact": 0.0098
+  },
+  {
+   "feature": "Crop Type_Tobacco",
+   "impact": -0.0098
+  },
+  {
+   "feature": "Season_Summer",
+   "impact": 0.0084
+  },
+  {
+   "feature": "Field_Orientation_Flat",
+   "impact": -0.0081
+  },
+  {
+   "feature": "Soil Type_Clayey",
+   "impact": -0.0067
+  }
+ ]
+}

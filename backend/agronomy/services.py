@@ -56,6 +56,8 @@ class FertilizerMLService:
             'Field_Orientation': data.get('fieldOrientation', 'Flat')
         }])
 
+        input_df['Previous_Crop'] = input_df['Previous_Crop'].astype(object)    # столбец из одного nan стал бы числовым
+
         X_transformed = cls._preprocessor.transform(input_df)
 
         pred_idx = cls._model.predict(X_transformed)[0]

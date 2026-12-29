@@ -12,6 +12,7 @@ from .models import NitrogenRun
 FIXTURES = Path(__file__).parent / "fixtures"
 recorded = lambda name: json.loads((FIXTURES / f"{name}.json").read_text())
 API = "/api/v1/nitrogen"
+REAL_CLIENT = httpx.Client
 BARLEY = dict(crop="spring_barley")
 
 
@@ -40,8 +41,7 @@ class DosingTest(TestCase):
             "POST /v1/advice": (202, dict(id=advice["id"])), f"GET /v1/runs/{advice['id']}": advice,
             "POST /v1/seasons": (202, dict(id=season["id"])), f"GET /v1/runs/{season['id']}": season,
         } | changes)
-        real = httpx.Client
-        patch = mock.patch.object(client.httpx, "Client", lambda **options: real(transport=httpx.MockTransport(service), **options))
+        patch = mock.patch.object(client.httpx, "Client", lambda **options: REAL_CLIENT(transport=httpx.MockTransport(service), **options))
         patch.start()
         self.addCleanup(patch.stop)
         return service
