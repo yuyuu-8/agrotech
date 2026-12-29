@@ -10,11 +10,18 @@ import { card, input, note, primary, Problem, RunView, title } from './ui';
 const YEARS = { first_year: 1990, last_year: 2025 }; // пока сервис не сообщил свои
 const CROPS: Record<string, string> = { [SPRING_BARLEY]: 'Яровой ячмень', winter_barley: 'Озимый ячмень', other: 'Другая культура' };
 
+const cropFor = (chosen: string | null) => (chosen === null || chosen === 'Barley' ? SPRING_BARLEY : 'other');
+
 /** `crop`: культура из формы подбора удобрения; «Barley» там не различает яровой и озимый. */
 export function NitrogenPage({ crop: chosen }: { crop: string | null }) {
-  const [crop, setCrop] = useState(chosen === null || chosen === 'Barley' ? SPRING_BARLEY : 'other');
+  const [crop, setCrop] = useState(cropFor(chosen));
+  const [seen, setSeen] = useState(chosen);
+  if (chosen !== seen) { // форма отправлена с другой культурой: меняется только она, поле и расчёты остаются
+    setSeen(chosen);
+    setCrop(cropFor(chosen));
+  }
   const [field, setField] = useState<Place>(REFERENCE);
-  const status = useQuery({ queryKey: ['nitrogen-status'], queryFn: api.status, refetchInterval: ({ state }) => (state.data?.state === 'ready' ? false : 5000) });
+  const status = useQuery({ queryKey: ['nitrogen-status'], queryFn: api.status, refetchInterval: ({ state }) => (state.data?.state === 'ready' && !state.error ? false : 5000) });
   const state = status.data?.state;
 
   if (state === 'disabled') {
@@ -107,7 +114,7 @@ function History() {
   const { data, error } = useQuery({ queryKey: ['nitrogen-history'], queryFn: api.history });
   const [open, setOpen] = useState<ListedRun | null>(null);
   const again = useMutation({
-    mutationFn: (run: ListedRun) => (run.kind === 'advice' ? api.advice(run.place.id) : api.season(run.place.id, run.request.year!)),
+    mutationFn: (run: ListedRun) => (run.kind === 'advice' ? api.advice(run.place.id) : api.season(run.place.id, run.request.year!, run.request)),
     onSuccess: setOpen,
   });
   if (error && !data) return <div className={card}><Problem>История не загрузилась. {error.message}</Problem></div>;
@@ -119,7 +126,7 @@ function History() {
         {data.map((run) => (
           <li key={run.id}>
             <button type="button" className="underline text-left text-[var(--text-h)]" aria-expanded={open?.id === run.id}
-              onClick={() => setOpen(open?.id === run.id ? null : run)}>
+              onClick={() => { again.reset(); setOpen(open?.id === run.id ? null : run); }}>
               {runName(run)}, {placeName(run.place)}
             </button>{' '}
             <span className={note}>{new Date(run.created_at).toLocaleString('ru', { dateStyle: 'short', timeStyle: 'short' })}, {STATUS[run.status] ?? run.status}</span>

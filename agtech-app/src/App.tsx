@@ -33,7 +33,7 @@ const DashboardCore = () => {
           <button type="button" className={tabClass('nitrogen')} aria-current={tab === 'nitrogen' ? 'page' : undefined} onClick={openNitrogen}>Доза азота</button>
         </nav>
 
-        {opened && <div hidden={tab !== 'nitrogen'}><NitrogenPage key={crop} crop={crop} /></div>}
+        {opened && <div hidden={tab !== 'nitrogen'}><NitrogenPage crop={crop} /></div>}
         <div hidden={tab !== 'fertilizer'}>
         <div className="mb-6 flex items-center justify-between">
           <div>

@@ -45,7 +45,7 @@ const listed = z.object({
   id: z.string(),
   kind: z.enum(['advice', 'season']),
   place,
-  request: z.object({ year: z.number().optional(), x1: z.number().optional(), x2: z.number().optional() }),
+  request: z.object({ year: z.number().optional(), x1: z.number().optional(), x2: z.number().optional(), theta: uptake.optional() }),
   status: z.string(),
   created_at: z.string(),
 });
@@ -92,7 +92,8 @@ export const api = {
   createField: (body: { lat: number; lon: number; soil: 'field' | 'reference'; mineral_soil: boolean }) => call(field, 'POST', '/fields/', body),
   field: (id: string) => call(field, 'GET', `/fields/${id}/`),
   advice: (field_id: string) => call(run, 'POST', '/advice/', { crop: SPRING_BARLEY, field_id }),
-  season: (field_id: string, year: number) => call(run, 'POST', '/seasons/', { crop: SPRING_BARLEY, field_id, year }),
+  season: (field_id: string, year: number, plan: { x1?: number; x2?: number; theta?: Uptake } = {}) =>
+    call(run, 'POST', '/seasons/', { crop: SPRING_BARLEY, field_id, year, x1: plan.x1, x2: plan.x2, theta: plan.theta }),
   run: (id: string) => call(run, 'GET', `/runs/${id}/`),
   stop: (id: string) => call(run, 'DELETE', `/runs/${id}/`),
   history: () => call(z.array(listed), 'GET', '/runs/'),

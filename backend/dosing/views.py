@@ -3,7 +3,7 @@ import time
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import APIException, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -28,6 +28,8 @@ class DosingView(APIView):
             exc = ServiceError(400, "INVALID_REQUEST", message)
         elif isinstance(exc, Http404):
             exc = ServiceError(404, "RUN_NOT_FOUND", "Расчёт не найден")
+        elif isinstance(exc, APIException) and not isinstance(exc, ServiceError):
+            exc = ServiceError(exc.status_code, "INVALID_REQUEST", str(exc.detail))
         return super().handle_exception(exc)
 
 

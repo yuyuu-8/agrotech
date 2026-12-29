@@ -111,7 +111,7 @@ test('на телефоне ничего не шире экрана', async ({ p
 
 test('открытый результат не исчезает, когда сервис перестал отвечать', async ({ page }) => {
   let down = false;
-  await page.route('**/nitrogen/status/', (route) => (down ? route.fulfill({ json: { state: 'unavailable' } }) : route.continue()));
+  await page.route('**/nitrogen/status/', (route) => (down ? route.abort() : route.continue()));
   await openNitrogen(page);
   await advice(page).getByRole('button', { name: 'Рассчитать' }).click();
   await expect(advice(page).getByRole('slider')).toBeVisible();
@@ -119,8 +119,14 @@ test('открытый результат не исчезает, когда се
   await page.evaluate(() => window.dispatchEvent(new Event('visibilitychange')));
   await expect(page.getByRole('alert')).toContainText('Новые расчёты недоступны');
   await expect(advice(page).getByRole('slider')).toBeVisible();
+  // Состояние спрашивают снова, пока сервис не ответит, даже если один запрос не удался совсем.
+  await page.unroute('**/nitrogen/status/');
+  await expect(page.getByRole('alert')).toBeHidden();
+  // Подбор удобрения для ячменя не сбрасывает раздел.
   await page.getByRole('button', { name: 'Подбор удобрения' }).click();
-  await page.getByRole('button', { name: 'Доза азота', exact: true }).click();
+  await page.locator('select[name=cropType]').selectOption('Barley');
+  await page.getByRole('button', { name: 'Получить рекомендацию' }).click();
+  await page.getByRole('button', { name: 'Рассчитать дозу азота для ячменя' }).click();
   await expect(advice(page).getByRole('slider')).toBeVisible();
 });
 

@@ -130,6 +130,8 @@ class DosingTest(TestCase):
         self.service()
         self.assert_refused(self.post("seasons", **BARLEY, year="soon"), 400, "INVALID_REQUEST")
         self.assert_refused(self.post("advice", **BARLEY, field_id=".."), 400, "INVALID_REQUEST")
+        self.assert_refused(self.client.post(f"{API}/advice/", "{", content_type="application/json"), 400, "INVALID_REQUEST")
+        self.assert_refused(self.client.put(f"{API}/advice/"), 405, "INVALID_REQUEST")
         self.assert_refused(self.client.get(f"{API}/runs/00000000-0000-0000-0000-000000000000/"), 404, "RUN_NOT_FOUND")
 
     def test_only_spring_barley(self):

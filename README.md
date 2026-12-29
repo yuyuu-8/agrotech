@@ -38,7 +38,7 @@
 
 Вкладка «Доза азота» рассчитывает дозу для ярового ячменя и показывает прошлый сезон по шагам. Расчёт выполняет отдельный сервис `pareto-field` на модели роста WOFOST 8.1. Его репозиторий и репозиторий модели `optima-moo` пока закрыты; обе папки должны лежать рядом с этой. AgroTech обращается к сервису по HTTP и хранит историю у себя.
 
-Нужны Python 3.12, Node.js 22 и [uv](https://docs.astral.sh/uv/).
+Каждый шаг выполняется в своём терминале. Нужны Python 3.12, Node.js 22 и [uv](https://docs.astral.sh/uv/).
 
 ```bash
 # 1. сервис дозы азота, порт 8010
@@ -112,7 +112,7 @@ web-interface/
 Откройте терминал, перейдите в папку бэкенда и запустите сервер:
 ```bash
 cd backend
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python manage.py migrate
 .venv/bin/python manage.py runserver
 ```
