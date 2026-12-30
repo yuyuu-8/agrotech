@@ -1,27 +1,31 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { AdviceView } from './AdviceView';
-import { api, type ListedRun, type Place, REFERENCE, SPRING_BARLEY } from './api';
+import { api, type ListedRun, type Place, SPRING_BARLEY } from './api';
 import { FieldPicker } from './FieldPicker';
 import { SeasonView } from './SeasonView';
+import { useNitrogenStatus } from './status';
 import { placeName, runName, STATUS } from './texts';
 import { card, input, note, primary, Problem, RunView, title } from './ui';
 
 const YEARS = { first_year: 1990, last_year: 2025 }; // пока сервис не сообщил свои
 const CROPS: Record<string, string> = { [SPRING_BARLEY]: 'Яровой ячмень', winter_barley: 'Озимый ячмень', other: 'Другая культура' };
 
-const cropFor = (chosen: string | null) => (chosen === null || chosen === 'Barley' ? SPRING_BARLEY : 'other');
+interface PageProps {
+  /** Культура из формы подбора удобрения; «Barley» там не различает яровой и озимый. */
+  crop: string | null;
+  field: Place;
+  onField: (field: Place) => void;
+}
 
-/** `crop`: культура из формы подбора удобрения; «Barley» там не различает яровой и озимый. */
-export function NitrogenPage({ crop: chosen }: { crop: string | null }) {
-  const [crop, setCrop] = useState(cropFor(chosen));
+export function NitrogenPage({ crop: chosen, field, onField }: PageProps) {
+  const [crop, setCrop] = useState(SPRING_BARLEY);
   const [seen, setSeen] = useState(chosen);
-  if (chosen !== seen) { // форма отправлена с другой культурой: меняется только она, поле и расчёты остаются
+  if (chosen !== seen) { // для ячменя доза есть, другие культуры из формы эту вкладку не закрывают
     setSeen(chosen);
-    setCrop(cropFor(chosen));
+    if (chosen === 'Barley') setCrop(SPRING_BARLEY);
   }
-  const [field, setField] = useState<Place>(REFERENCE);
-  const status = useQuery({ queryKey: ['nitrogen-status'], queryFn: api.status, refetchInterval: ({ state }) => (state.data?.state === 'ready' && !state.error ? false : 5000) });
+  const status = useNitrogenStatus();
   const state = status.data?.state;
 
   if (state === 'disabled') {
@@ -43,7 +47,7 @@ export function NitrogenPage({ crop: chosen }: { crop: string | null }) {
           </select>
         </label>
         {crop === SPRING_BARLEY ? (
-          <FieldPicker field={field} onPick={setField} />
+          <FieldPicker field={field} onPick={onField} />
         ) : (
           <p>Доза рассчитывается только для ярового ячменя: модель роста настроена на его опытах в Беларуси. Для других культур расчёта нет.</p>
         )}

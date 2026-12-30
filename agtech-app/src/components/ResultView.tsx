@@ -56,6 +56,8 @@ const translateFeature = (feature: string): string => {
     const type = feature.replace('Previous_Crop_', '');
     const crops: Record<string, string> = {
       'Legumes': 'Бобовые',
+      'Cereals': 'Зерновые',
+      'Root Crops': 'Корнеплоды',
       'Wheat': 'Пшеница',
       'Rice': 'Рис',
       'Maize': 'Кукуруза',
@@ -118,14 +120,14 @@ export const ResultView: React.FC<Props> = ({ result }) => {
 
       <div className="bg-slate-900 rounded-lg p-4 mb-6 flex items-start gap-3 border border-slate-700">
         <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-        <p className="text-slate-300 text-sm">{result.insight_message}</p>
+        <p className="text-slate-300 text-sm">{result.shap_values[0] ? `Сильнее всего повлияло: ${translateFeature(result.shap_values[0].feature)}` : result.insight_message}</p>
       </div>
 
       <div className="mt-8">
         <h3 className="text-sm font-medium text-slate-400 mb-4 uppercase tracking-wider">Влияние параметров на решение (SHAP)</h3>
         <div style={{ width: '100%', height: '400px', marginTop: '20px' }}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData} layout="vertical" margin={{ left: 240, right: 20 }}>
+            <BarChart data={chartData} layout="vertical" margin={{ left: 0, right: 20 }}>
               <XAxis type="number" hide />
               <YAxis 
                 dataKey="displayName" 
@@ -154,14 +156,6 @@ export const ResultView: React.FC<Props> = ({ result }) => {
         </div>
       </div>
 
-      <div className="mt-6 flex justify-end">
-        <button 
-          onClick={() => alert('Рекомендация добавлена в план! (Функционал в разработке)')}
-          className="bg-slate-700 hover:bg-slate-600 active:bg-slate-500 text-white px-4 py-2 rounded-md font-medium transition-colors text-sm"
-        >
-          + Добавить в план
-        </button>
-      </div>
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import time
 
+from django.conf import settings
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -71,7 +72,7 @@ class StatusView(DosingView):
         if not client.is_enabled():
             return Response(dict(state="disabled"))
         try:
-            return Response(dict(state="ready", limits=client.call("GET", "/v1/meta")))
+            return Response(dict(state="ready", limits=client.call("GET", "/v1/meta"), site=settings.PARETO_SITE_URL))
         except ServiceError as error:
             return Response(dict(state="unavailable", code=error.code))
 

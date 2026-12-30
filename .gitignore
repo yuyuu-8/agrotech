@@ -24,6 +24,7 @@ node_modules/
 
 # Build outputs
 agtech-app/dist/
+agtech-app/dist-local/
 agtech-app/build/
 dist/
 build/

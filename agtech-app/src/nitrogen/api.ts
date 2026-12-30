@@ -1,7 +1,7 @@
 import axios, { AxiosError } from 'axios';
 import { z } from 'zod';
 
-const BASE = `${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/v1/nitrogen`;
+const BASE = `${import.meta.env.VITE_API_URL ?? 'http://localhost:8000'}/api/v1/nitrogen`; // пустая строка: сайт и сервер на одном адресе
 
 const uptake = z.enum(['rnup_low', 'main', 'rnup_high']);
 export type Uptake = z.infer<typeof uptake>;
@@ -61,7 +61,7 @@ export type Run = z.infer<typeof run>;
 const status = z.discriminatedUnion('state', [
   z.object({ state: z.literal('disabled') }),
   z.object({ state: z.literal('unavailable') }),
-  z.object({ state: z.literal('ready'), limits: z.object({ first_year: z.number(), last_year: z.number() }) }),
+  z.object({ state: z.literal('ready'), limits: z.object({ first_year: z.number(), last_year: z.number() }), site: z.string() }),
 ]);
 
 const refusal = z.object({ detail: z.object({ code: z.string(), message: z.string() }) });

@@ -1,6 +1,6 @@
-# 🌾 AgVend | Agronomy Decision Support
+# 🌾 AgroTech
 
-**AgVend** — это веб-приложение на базе машинного обучения (ML) для интеллектуального подбора оптимальных удобрений. Система анализирует характеристики почвы, климатические условия и особенности выращиваемой культуры, чтобы предоставить фермерам или агрономам обоснованные рекомендации.
+**AgroTech** — это веб-приложение на базе машинного обучения (ML) для интеллектуального подбора оптимальных удобрений. Система анализирует характеристики почвы, климатические условия и особенности выращиваемой культуры, чтобы предоставить фермерам или агрономам обоснованные рекомендации.
 
 Проект разработан в рамках курсовой работы.
 
@@ -38,6 +38,18 @@
 
 Вкладка «Доза азота» рассчитывает дозу для ярового ячменя и показывает прошлый сезон по шагам. Расчёт выполняет отдельный сервис `pareto-field` на модели роста WOFOST 8.1. Его репозиторий и репозиторий модели `optima-moo` пока закрыты; обе папки должны лежать рядом с этой. AgroTech обращается к сервису по HTTP и хранит историю у себя.
 
+### Запуск одной командой
+
+```bash
+python3 service.py         # запустить всё и открыть сайт
+python3 service.py stop    # остановить
+python3 service.py app     # macOS: сделать значок AgroTech.app рядом с папкой проекта
+```
+
+Значок делает то же без терминала: щелчок запускает сервис и открывает сайт, «Завершить» всё выключает. До первого запуска нужно один раз установить зависимости: `uv sync` в `pareto-field/api`, `npm ci` в `pareto-field/web` и `agtech-app`, `.venv` в `backend` (команда ниже). Сайты `service.py` собирает сам. Журналы: `~/Library/Application Support/AgroTech`.
+
+### Запуск по частям, для разработки
+
 Каждый шаг выполняется в своём терминале. Нужны Python 3.12, Node.js 22 и [uv](https://docs.astral.sh/uv/).
 
 ```bash
@@ -46,12 +58,12 @@ cd pareto-field/api && uv run python -m pareto_field
 # 2. сервер AgroTech, порт 8020
 cd agrotech/backend && python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt   # macOS: ещё brew install libomp
 .venv/bin/python manage.py migrate
-PARETO_API_URL=http://127.0.0.1:8010 .venv/bin/python manage.py runserver 8020
+PARETO_API_URL=http://127.0.0.1:8010 PARETO_SITE_URL=http://127.0.0.1:8010 .venv/bin/python manage.py runserver 8020
 # 3. сайт, http://localhost:5173
 cd agrotech/agtech-app && npm ci && VITE_API_URL=http://127.0.0.1:8020 npm run dev
 ```
 
-Без `PARETO_API_URL` вкладка отключена, остальное работает как обычно. Аутентификации между серверами нет: сервис дозы должен быть доступен только серверу AgroTech.
+Без `PARETO_API_URL` вкладка отключена, остальное работает как обычно. `PARETO_SITE_URL` открывает вкладку «Сравнение вариантов»; для неё в `pareto-field/web` нужен `npm run build`. Аутентификации между серверами нет: сервис дозы рассчитан на работу на том же компьютере.
 
 Тесты: `.venv/bin/python manage.py test` в `backend`, `npm run e2e` в `agtech-app` (нужны Google Chrome, `backend/.venv` и папка `pareto-field` рядом).
 

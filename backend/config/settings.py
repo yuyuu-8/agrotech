@@ -50,6 +50,13 @@ INSTALLED_APPS =[
 
 # Адрес сервиса дозы азота (pareto-field). Без него вкладка «Доза азота» отключена.
 PARETO_API_URL = os.environ.get('PARETO_API_URL', '').rstrip('/')
+# Адрес страницы pareto-field для браузера. Без него вкладки «Сравнение вариантов» нет.
+PARETO_SITE_URL = os.environ.get('PARETO_SITE_URL', '').rstrip('/')
+
+# Папка собранного сайта: тогда его отдаёт этот же сервер, и адрес один (service.py).
+if os.environ.get('SITE_DIR'):
+    WHITENOISE_ROOT = os.environ['SITE_DIR']
+    WHITENOISE_INDEX_FILE = True
 
 MIDDLEWARE =[
     'corsheaders.middleware.CorsMiddleware',

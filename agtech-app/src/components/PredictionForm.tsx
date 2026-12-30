@@ -121,7 +121,7 @@ export const PredictionForm: React.FC<Props> = ({ onSubmit, isLoading }) => {
               <FieldLabel label="Тип почвы" tooltipTitle="Тип почвы" tooltipText="Преобладающий структурный тип грунта на вашем участке." />
               <select {...register('soilType')} className={inputClasses}>
                 <option value="Clayey">Глинистая</option>
-                <option value="Loamy">Супесчаная</option>
+                <option value="Loamy">Суглинистая</option>
                 <option value="Sandy">Песчаная</option>
                 <option value="Red">Красная</option>
                 <option value="Black">Чернозем</option>

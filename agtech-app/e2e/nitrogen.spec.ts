@@ -10,14 +10,20 @@ async function openNitrogen(page: Page) {
   await page.getByRole('button', { name: 'Доза азота', exact: true }).click();
 }
 
+async function openFertilizer(page: Page) {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Подбор удобрения' }).click();
+}
+
 /** Тот же сайт с другим экземпляром сервера AgroTech. */
 const useServer = (page: Page, port: number) =>
   page.route('http://127.0.0.1:18022/**', (route) => route.continue({ url: route.request().url().replace('18022', String(port)) }));
 
 test('подбор удобрения работает как раньше и ведёт к дозе для ячменя', async ({ page }) => {
-  await page.goto('/');
+  await openFertilizer(page);
   await page.getByRole('button', { name: 'Получить рекомендацию' }).click();
   await expect(page.getByText('Рекомендуемое удобрение')).toBeVisible();
+  await expect(page.getByText('Сильнее всего повлияло: Азот')).toBeVisible();
   await expect(page.getByText('на полевых опытах не проверена')).toBeVisible();
   await expect(page.getByRole('button', { name: /Рассчитать дозу азота/ })).toBeHidden();
   await page.locator('select[name=cropType]').selectOption('Barley');
@@ -94,8 +100,45 @@ test('без сервиса дозы открывается история и р
 
 test('без адреса сервиса раздел отключён', async ({ page }) => {
   await useServer(page, 18024);
-  await openNitrogen(page);
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Получить рекомендацию' })).toBeVisible(); // сайт открывается на том, что работает
+  await expect(page.getByRole('button', { name: 'Сравнение вариантов' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Доза азота', exact: true }).click();
   await expect(page.getByText('Расчёт дозы азота не подключён.')).toBeVisible();
+});
+
+test('сайт открывается на дозе азота, и пшеница в подборе удобрения её не закрывает', async ({ page }) => {
+  await page.goto('/');
+  await expect(advice(page).getByRole('button', { name: 'Рассчитать' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Подбор удобрения' }).click();
+  await page.getByRole('button', { name: 'Получить рекомендацию' }).click(); // по умолчанию пшеница
+  await expect(page.getByText('Рекомендуемое удобрение')).toBeVisible();
+  await page.getByRole('button', { name: 'Доза азота', exact: true }).click();
+  await expect(advice(page).getByRole('button', { name: 'Рассчитать' })).toBeVisible();
+});
+
+test('точка на карте попадает в координаты и требует подтвердить почву', async ({ page }) => {
+  await openNitrogen(page);
+  await page.getByRole('button', { name: 'Выбрать другое поле' }).click();
+  const map = page.getByRole('application', { name: /Карта/ });
+  await expect(map.locator('canvas')).toBeVisible();
+  await expect.poll(() => map.evaluate((box) => box.clientWidth - box.querySelector('canvas')!.clientWidth)).toBe(0); // карта во всю рамку
+  await page.getByLabel(/минеральной почве/).check();
+  await map.click({ position: { x: 300, y: 160 } });
+  await expect(page.getByLabel('Широта')).toHaveValue(/^5[1-6],\d+$/);
+  await expect(page.getByLabel('Долгота')).toHaveValue(/^2\d(,\d+)?$/);
+  await expect(page.getByLabel(/минеральной почве/)).not.toBeChecked();
+});
+
+test('сравнение вариантов открывается на том же сайте целиком', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Сравнение вариантов' }).click();
+  const frame = page.frameLocator('iframe[title="Сравнение вариантов"]');
+  await expect(frame.getByText(/^Проверено 60, лучших \d+$/)).toBeVisible({ timeout: 40_000 });
+  await expect(frame.getByText('опорное поле под Минском')).toBeVisible();
+  await expect(frame.getByRole('heading', { name: 'Сколько азота внести' })).toHaveCount(0); // совет уже есть на первой вкладке
+  // Вторая полоса прокрутки не нужна: рамка высотой со страницу.
+  await expect.poll(() => page.frames()[1].evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(1);
 });
 
 test('на телефоне ничего не шире экрана', async ({ page }) => {
@@ -146,7 +189,7 @@ test('для непроверенного поля нет выводов, про
 
 test('в тёмной теме текст виден', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/');
+  await openFertilizer(page);
   await page.locator('select[name=cropType]').selectOption('Barley');
   await page.getByRole('button', { name: 'Получить рекомендацию' }).click();
   const enter = page.getByRole('button', { name: 'Рассчитать дозу азота для ячменя' });
