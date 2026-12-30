@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react';
 import type { Place } from './api';
 import { MapBoundary } from './MapBoundary';
 import { placeName } from './texts';
-import { input, note } from './ui';
+import { note } from './ui';
 
 const FieldMap = lazy(() => import('./FieldMap'));
 
@@ -16,7 +16,7 @@ export function PointPicker({ points, field, onPick }: { points: Place[]; field:
     <div className="space-y-3 max-w-2xl">
       <label className={`${note} block max-w-xs`}>
         Поле
-        <select className={input} value={field.id} onChange={(e) => onPick(points.find((p) => p.id === e.target.value)!)}>
+        <select value={field.id} onChange={(e) => onPick(points.find((p) => p.id === e.target.value)!)}>
           {points.map((p) => <option key={p.id} value={p.id}>{placeName(p)}</option>)}
         </select>
       </label>

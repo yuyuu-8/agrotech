@@ -3,7 +3,7 @@ import { type FormEvent, lazy, Suspense, useEffect, useState } from 'react';
 import { api, type Place, REFERENCE } from './api';
 import { MapBoundary } from './MapBoundary';
 import { placeName } from './texts';
-import { input, note, primary, Problem, secondary } from './ui';
+import { note, primary, Problem, secondary } from './ui';
 
 const FieldMap = lazy(() => import('./FieldMap')); // библиотека карты больше остального сайта
 
@@ -57,10 +57,10 @@ export function FieldPicker({ field, onPick }: { field: Place; onPick: (field: P
             </Suspense>
           </MapBoundary>
           <div className="grid grid-cols-2 gap-3">
-            <label className={note}>Широта<input value={point.lat} onChange={(e) => move({ ...point, lat: e.target.value.trim() })} inputMode="decimal" required pattern="\d+([.,]\d+)?" className={input} /></label>
-            <label className={note}>Долгота<input value={point.lon} onChange={(e) => move({ ...point, lon: e.target.value.trim() })} inputMode="decimal" required pattern="\d+([.,]\d+)?" className={input} /></label>
+            <label className={note}>Широта<input value={point.lat} onChange={(e) => move({ ...point, lat: e.target.value.trim() })} inputMode="decimal" required pattern="\d+([.,]\d+)?" /></label>
+            <label className={note}>Долгота<input value={point.lon} onChange={(e) => move({ ...point, lon: e.target.value.trim() })} inputMode="decimal" required pattern="\d+([.,]\d+)?" /></label>
           </div>
-          <label className="flex gap-2 items-baseline text-sm text-[var(--text-h)]"><input type="checkbox" required checked={mineral} onChange={(e) => setMineral(e.target.checked)} />Это пашня на минеральной почве, не торфяник</label>
+          <label className="flex gap-3 text-sm text-[var(--text-h)]"><input type="checkbox" required checked={mineral} onChange={(e) => setMineral(e.target.checked)} />Это пашня на минеральной почве, не торфяник</label>
           <div className="flex gap-3">
             <button type="submit" className={primary} disabled={busy}>{busy ? 'Загружаю погоду и почву…' : 'Взять это поле'}</button>
             <button type="button" className={secondary} onClick={() => { move({ lat: '', lon: '' }); setOwn(false); onPick(REFERENCE); }}>Вернуться к опорному</button>

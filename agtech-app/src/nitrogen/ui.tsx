@@ -5,10 +5,9 @@ import { number, STATUS, WARNINGS } from './texts';
 
 export const card = 'p-4 sm:p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-[var(--shadow)] border border-[var(--border)] text-left text-[var(--text-h)] space-y-4';
 export const title = 'text-xl font-bold text-[var(--text-h)]';
-export const input = 'w-full p-2 bg-white dark:bg-slate-800 border border-[var(--border)] rounded text-sm text-[var(--text-h)]';
-const button = 'px-4 py-2 rounded-lg font-medium text-sm disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
+const button = 'min-h-[44px] px-5 rounded-xl font-medium text-[15px] tracking-normal transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
 export const primary = `${button} bg-emerald-700 hover:bg-emerald-800 text-white`;
-export const secondary = `${button} border border-slate-400 text-[var(--text-h)]`;
+export const secondary = `${button} border border-slate-400 dark:border-slate-500 hover:border-emerald-700 dark:hover:border-emerald-400 text-[var(--text-h)]`;
 export const note = 'text-sm text-[var(--text)]';
 
 export const Problem = ({ children }: { children: ReactNode }) => <p role="alert" className="text-sm text-red-700 dark:text-red-400">{children}</p>;

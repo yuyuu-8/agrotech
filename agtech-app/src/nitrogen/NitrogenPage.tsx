@@ -7,7 +7,7 @@ import { PointPicker } from './PointPicker';
 import { SeasonView } from './SeasonView';
 import { useNitrogenStatus } from './status';
 import { placeName, runName, STATUS } from './texts';
-import { card, input, note, primary, Problem, RunView, title } from './ui';
+import { card, note, primary, Problem, RunView, title } from './ui';
 
 const YEARS = { first_year: 1990, last_year: 2025 }; // пока сервис не сообщил свои
 const CROPS: Record<string, string> = { [SPRING_BARLEY]: 'Яровой ячмень', winter_barley: 'Озимый ячмень', other: 'Другая культура' };
@@ -44,7 +44,7 @@ export function NitrogenPage({ crop: chosen, field, onField }: PageProps) {
         <h2 id="nitrogen-title" className={title}>Доза азота</h2>
         <label className={`${note} block max-w-xs`}>
           Культура
-          <select className={input} value={crop} onChange={(e) => setCrop(e.target.value)}>
+          <select value={crop} onChange={(e) => setCrop(e.target.value)}>
             {Object.entries(CROPS).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
           </select>
         </label>
@@ -104,7 +104,7 @@ function Season({ field, ready, limits: { first_year: first, last_year: last } }
       <div className="flex items-end gap-3">
         <label className={note}>
           Год
-          <select className={input} value={year} onChange={(e) => { setYear(Number(e.target.value)); start.reset(); }}>
+          <select value={year} onChange={(e) => { setYear(Number(e.target.value)); start.reset(); }}>
             {Array.from({ length: last - first + 1 }, (_, i) => last - i).map((y) => <option key={y}>{y}</option>)}
           </select>
         </label>

@@ -1,0 +1,139 @@
+/* Поля, списки, переключатели и ползунки. Тот же файл в agrotech/agtech-app/src и pareto-field/web/src:
+   страница сравнения открывается внутри AgroTech и должна выглядеть так же. */
+:root {
+  --control: #ffffff;
+  --control-line: #8391a5;
+  --control-text: #0f172a;
+  --control-accent: #047857;
+  --control-tint: #ecfdf5;
+  --control-ring: rgb(4 120 87 / 0.22);
+  --control-track: #dbe2ea;
+  --control-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
+  --control-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-6.5'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --control: #1e293b;
+    --control-line: #64748b;
+    --control-text: #f1f5f9;
+    --control-accent: #34d399;
+    --control-tint: #0d3b33;
+    --control-ring: rgb(52 211 153 / 0.28);
+    --control-track: #334155;
+    --control-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
+    --control-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23052e24' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-6.5'/%3E%3C/svg%3E");
+  }
+}
+
+/* ---- поля и списки */
+select:not([multiple]),
+input:not([type="checkbox"], [type="radio"], [type="range"]) {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  margin: 4px 0 0;
+  padding: 0 14px;
+  border: 1px solid var(--control-line);
+  border-radius: 12px;
+  background-color: var(--control);
+  color: var(--control-text);
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+select:not([multiple]) {
+  padding-right: 38px;
+  background-image: var(--control-chevron);
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+select:not([multiple]) option { background: var(--control); color: var(--control-text); }
+input[type="number"] { -moz-appearance: textfield; font-variant-numeric: tabular-nums; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
+
+select:not([multiple]):hover:enabled,
+input:not([type="checkbox"], [type="radio"], [type="range"]):hover:enabled { border-color: var(--control-accent); }
+select:not([multiple]):focus-visible,
+input:not([type="checkbox"], [type="radio"], [type="range"]):focus-visible {
+  border-color: var(--control-accent);
+  outline: none;
+  box-shadow: 0 0 0 4px var(--control-ring);
+}
+input[aria-invalid="true"]:not([type="checkbox"], [type="radio"], [type="range"]) { border-color: #dc2626; }
+
+/* ---- галочка и точка */
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--control-line);
+  border-radius: 6px;
+  background: var(--control) center / 14px no-repeat;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+input[type="radio"] { border-radius: 50%; }
+input[type="checkbox"]:hover:enabled,
+input[type="radio"]:hover:enabled { border-color: var(--control-accent); }
+input[type="checkbox"]:checked { border-color: var(--control-accent); background-color: var(--control-accent); background-image: var(--control-tick); }
+input[type="radio"]:checked { border: 6px solid var(--control-accent); }
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--control-ring); }
+label:has(> input[type="checkbox"], > input[type="radio"]) { align-items: center; cursor: pointer; }
+
+/* ---- ползунок; --fill задаёт компонент */
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--control-accent) var(--fill, 0%), var(--control-track) var(--fill, 0%));
+}
+input[type="range"]::-moz-range-track { height: 8px; border-radius: 4px; background: var(--control-track); }
+input[type="range"]::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--control-accent); }
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -8px;
+  border: 3px solid var(--control-accent);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  transition: box-shadow 0.15s;
+}
+input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border: 3px solid var(--control-accent); border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.3); }
+input[type="range"]:focus-visible { outline: none; }
+input[type="range"]:hover::-webkit-slider-thumb,
+input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px var(--control-ring); }
+input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 6px var(--control-ring); }
+
+select:disabled,
+input:disabled { opacity: 0.55; cursor: default; }
+
+@media (pointer: coarse) {
+  /* при меньшем размере iPhone приближает страницу, когда поле открывают */
+  select:not([multiple]),
+  input:not([type="checkbox"], [type="radio"], [type="range"]) { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  select, input, input::-webkit-slider-thumb { transition: none !important; }
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 import { asAdvice, type Plan, type Run, type Uptake } from './api';
 import { change, number, percent, UPTAKE, urea, WARNINGS } from './texts';
 import { Limits, note } from './ui';
@@ -21,7 +21,7 @@ export function AdviceView({ run }: { run: Run }) {
         <span>Какой недобор урожая в среднем за много лет вы допускаете, чтобы меньше азота ушло в воду?</span>
         <span className="flex items-center gap-4 max-w-lg">
           <input type="range" min={1} max={10} value={loss} onChange={(e) => setLoss(Number(e.target.value))}
-            aria-valuetext={`${loss} %, дозы ${doses.join(', ')} кг/га`} className="w-full accent-emerald-700" />
+            aria-valuetext={`${loss} %, дозы ${doses.join(', ')} кг/га`} style={{ '--fill': `${((loss - 1) / 9) * 100}%` } as CSSProperties} />
           <strong className="text-xl whitespace-nowrap">{percent(loss)}</strong>
         </span>
       </label>

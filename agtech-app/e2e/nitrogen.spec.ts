@@ -172,6 +172,10 @@ test('на телефоне ничего не шире экрана', async ({ p
   await expect(table.locator('td')).toHaveCount(9);
   const right = await advice(page).locator('td, th, p, label').evaluateAll((all) => Math.max(...all.map((e) => e.getBoundingClientRect().right)));
   expect(right).toBeLessThanOrEqual(360 - 16); // поле карточки
+  for (const name of ['Подбор удобрения', 'Сравнение вариантов']) {
+    await page.getByRole('button', { name }).click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  }
 });
 
 test('открытый результат не исчезает, когда сервис перестал отвечать', async ({ page }) => {
