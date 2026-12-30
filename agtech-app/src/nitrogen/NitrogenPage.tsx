@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { AdviceView } from './AdviceView';
 import { api, type ListedRun, type Place, SPRING_BARLEY } from './api';
 import { FieldPicker } from './FieldPicker';
+import { PointPicker } from './PointPicker';
 import { SeasonView } from './SeasonView';
 import { useNitrogenStatus } from './status';
 import { placeName, runName, STATUS } from './texts';
@@ -27,6 +28,7 @@ export function NitrogenPage({ crop: chosen, field, onField }: PageProps) {
   }
   const status = useNitrogenStatus();
   const state = status.data?.state;
+  const limits = status.data?.state === 'ready' ? status.data.limits : undefined;
 
   if (state === 'disabled') {
     return <section className={card}><h2 className={title}>Доза азота</h2><p>Расчёт дозы азота не подключён. Подбор удобрения работает как обычно.</p></section>;
@@ -47,7 +49,7 @@ export function NitrogenPage({ crop: chosen, field, onField }: PageProps) {
           </select>
         </label>
         {crop === SPRING_BARLEY ? (
-          <FieldPicker field={field} onPick={onField} />
+          limits?.points ? <PointPicker points={limits.points} field={field} onPick={onField} /> : <FieldPicker field={field} onPick={onField} />
         ) : (
           <p>Доза рассчитывается только для ярового ячменя: модель роста настроена на его опытах в Беларуси. Для других культур расчёта нет.</p>
         )}
@@ -55,8 +57,8 @@ export function NitrogenPage({ crop: chosen, field, onField }: PageProps) {
       </section>
       {crop === SPRING_BARLEY && (
         <>
-          <Advice key={`advice-${field.id}`} field={field} ready={state === 'ready'} />
-          <Season key={`season-${field.id}`} field={field} ready={state === 'ready'} limits={status.data?.state === 'ready' ? status.data.limits : YEARS} />
+          <Advice key={`advice-${field.id}`} field={field} ready={state === 'ready'} prepared={!!limits?.points} />
+          <Season key={`season-${field.id}`} field={field} ready={state === 'ready'} limits={{ ...(limits ?? YEARS), ...(field.first_year && { first_year: field.first_year }) }} />
         </>
       )}
       <History />
@@ -69,7 +71,7 @@ function useStart(start: () => ReturnType<typeof api.advice>) {
   return useMutation({ mutationFn: start, onSuccess: () => client.invalidateQueries({ queryKey: ['nitrogen-history'] }) });
 }
 
-function Advice({ field, ready }: { field: Place; ready: boolean }) {
+function Advice({ field, ready, prepared }: { field: Place; ready: boolean; prepared: boolean }) {
   const start = useStart(() => api.advice(field.id));
   return (
     <section className={card} aria-labelledby="advice-title">
@@ -78,7 +80,7 @@ function Advice({ field, ready }: { field: Place; ready: boolean }) {
         <RunView key={start.data.id} id={start.data.id} onRestart={() => start.mutate()}>{(run) => <AdviceView run={run} />}</RunView>
       ) : (
         <button type="button" className={primary} disabled={!ready || start.isPending} onClick={() => start.mutate()}>
-          {field.id === 'reference' ? 'Рассчитать' : 'Рассчитать (несколько минут)'}
+          {prepared || field.id === 'reference' ? 'Рассчитать' : 'Рассчитать (несколько минут)'}
         </button>
       )}
       {start.error && <Problem>{start.error.message}</Problem>}

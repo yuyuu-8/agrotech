@@ -12,7 +12,7 @@ export const percent = (value: number, digits: 0 | 1 = 0) => `${number(value, di
 
 const coordinate = (value: number) => value.toLocaleString('ru', { maximumFractionDigits: 3 });
 export const placeName = (place: Place) =>
-  place.id === 'reference' ? 'опорное поле под Минском' : `поле ${coordinate(place.lat)}; ${coordinate(place.lon)}`;
+  place.name ? place.name : place.id === 'reference' ? 'опорное поле под Минском' : `поле ${coordinate(place.lat)}; ${coordinate(place.lon)}`;
 export const runName = (run: ListedRun) => (run.kind === 'advice' ? 'Совет о дозе' : `Сезон ${run.request.year} года`);
 export const day = (iso: string) => new Date(`${iso}T00:00`).toLocaleDateString('ru', { day: 'numeric', month: 'long' });
 

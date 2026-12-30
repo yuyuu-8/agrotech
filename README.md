@@ -8,7 +8,9 @@
 
 ## 🚀 Деплой приложения
 
-**[🔗 Ссылка на деплой приложения](https://agrotech-ecru.vercel.app)**
+**[🔗 AgroTech с расчётом дозы азота](https://agrotech-azot.vercel.app)** – открывается в браузере, ставить ничего не нужно
+
+[Весенняя версия, только подбор удобрения](https://agrotech-ecru.vercel.app)
 
 ---
 

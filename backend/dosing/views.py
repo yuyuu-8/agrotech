@@ -1,8 +1,8 @@
 import time
+import uuid
 
 from django.conf import settings
 from django.http import Http404
-from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework.exceptions import APIException, ValidationError
 from rest_framework.response import Response
@@ -51,15 +51,33 @@ def refresh(run: NitrogenRun, timeout=client.TIMEOUT) -> NitrogenRun:
     return run
 
 
-def start(kind: str, path: str, data: dict) -> Response:
-    request = {k: v for k, v in data.items() if k != "crop"}
-    place = client.call("GET", f"/v1/fields/{data['field_id']}", needs=("id", "lat", "lon"))
-    remote = client.call("POST", path, request, needs=("id",))
+def record(kind: str, remote_id: str, request: dict, place: dict | None = None) -> NitrogenRun:
+    place = place or client.call("GET", f"/v1/fields/{request['field_id']}", needs=("id", "lat", "lon"))
     name = "Опорное поле под Минском" if place["id"] == "reference" else f"Поле {place['lat']}; {place['lon']}"
     field, _ = Field.objects.get_or_create(field_id=place["id"], defaults=dict(name=name))
     # Сервис возвращает уже идущий или готовый расчёт с теми же условиями, поэтому и запись одна.
-    run, _ = NitrogenRun.objects.get_or_create(remote_id=remote["id"], defaults=dict(
-        kind=kind, field=field, request=request, place={k: place.get(k) for k in ("id", "lat", "lon", "soil", "soil_source")}))
+    run, _ = NitrogenRun.objects.get_or_create(remote_id=remote_id, defaults=dict(
+        id=uuid.UUID(remote_id), kind=kind, field=field, request=request,
+        place={k: place.get(k) for k in ("id", "lat", "lon", "soil", "soil_source", "name")}))
+    return run
+
+
+def find(run_id: uuid.UUID) -> NitrogenRun:
+    """На общем сайте копий сервера несколько, и запись могла появиться в другой: тогда расчёт берётся у сервиса дозы."""
+    run = NitrogenRun.objects.filter(id=run_id).first()
+    if run is None and settings.STATELESS:
+        params = client.call("GET", f"/v1/runs/{run_id.hex}", needs=("params",))["params"]
+        if params["method"] in NitrogenRun.Kind.values:
+            run = record(params["method"], run_id.hex, {k: params[k] for k in ("field_id", "year", "x1", "x2", "theta") if k in params})
+    if run is None:
+        raise Http404
+    return run
+
+
+def start(kind: str, path: str, data: dict) -> Response:
+    request = {k: v for k, v in data.items() if k != "crop"}
+    place = client.call("GET", f"/v1/fields/{data['field_id']}", needs=("id", "lat", "lon"))
+    run = record(kind, client.call("POST", path, request, needs=("id",))["id"], request, place)
     try:
         refresh(run, client.SHORT)
     except ServiceError:
@@ -106,6 +124,8 @@ class SeasonView(DosingView):
 class RunListView(DosingView):
     def get(self, request):
         """История. Незавершённые расчёты обновляются, если сервис отвечает."""
+        if settings.STATELESS:      # посетители разные, общая история им не нужна
+            return Response([])
         runs = list(NitrogenRun.objects.select_related("field")[:HISTORY])
         deadline = time.monotonic() + HISTORY_SECONDS
         for run in runs:
@@ -120,11 +140,11 @@ class RunListView(DosingView):
 
 class RunView(DosingView):
     def get(self, request, run_id):
-        return Response(RunSerializer(refresh(get_object_or_404(NitrogenRun, id=run_id))).data)
+        return Response(RunSerializer(refresh(find(run_id))).data)
 
     def delete(self, request, run_id):
         """Останавливает расчёт. Он общий: с теми же условиями его мог запустить и другой пользователь."""
-        run = get_object_or_404(NitrogenRun, id=run_id)
+        run = find(run_id)
         if not run.is_final:
             client.call("DELETE", f"/v1/runs/{run.remote_id}")
         return Response(RunSerializer(refresh(run)).data, status=202)

@@ -79,6 +79,17 @@ class DosingTest(TestCase):
         self.assertEqual(self.client.get(f"{API}/runs/{run}/").json()["status"], "done")
         self.assertEqual([r["id"] for r in self.client.get(f"{API}/runs/").json()], [run])
 
+    @override_settings(STATELESS=True)
+    def test_another_copy_of_the_public_site_knows_the_same_run(self):
+        season = recorded("season")
+        self.service()
+        run = self.post("seasons", **BARLEY, year=2017).json()
+        NitrogenRun.objects.all().delete()      # запрос пришёл в копию сервера с пустой базой
+        again = self.client.get(f"{API}/runs/{run['id']}/").json()
+        self.assertEqual({k: again[k] for k in ("id", "kind", "place", "result")}, {k: run[k] for k in ("id", "kind", "place", "result")})
+        self.assertEqual(again["request"]["year"], season["params"]["year"])
+        self.assertEqual(self.client.get(f"{API}/runs/").json(), [])
+
     def test_unfinished_run_goes_on_and_can_be_stopped(self):
         advice = recorded("advice")
         running = advice | dict(status="running", result=None, progress=dict(evaluated=16, total=2700))

@@ -52,6 +52,8 @@ INSTALLED_APPS =[
 PARETO_API_URL = os.environ.get('PARETO_API_URL', '').rstrip('/')
 # Адрес страницы pareto-field для браузера. Без него вкладки «Сравнение вариантов» нет.
 PARETO_SITE_URL = os.environ.get('PARETO_SITE_URL', '').rstrip('/')
+# Общий сайт: копий сервера может быть несколько, база у каждой своя и временная.
+STATELESS = os.environ.get('STATELESS') == '1'
 
 # Папка собранного сайта: тогда его отдаёт этот же сервер, и адрес один (service.py).
 if os.environ.get('SITE_DIR'):

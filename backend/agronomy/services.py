@@ -1,10 +1,5 @@
 import logging
 import os
-import joblib
-import pandas as pd
-import numpy as np
-import xgboost as xgb
-import shap
 
 log = logging.getLogger(__name__)
 
@@ -19,6 +14,9 @@ class FertilizerMLService:
     def load_model(cls):
         """Загрузка артефактов при первом запросе. Поля заполняются, только если загрузилось всё:
         иначе следующий запрос работал бы с моделью без объяснений."""
+        import joblib       # тяжёлые библиотеки нужны только здесь: без них сервер стартует в несколько раз быстрее
+        import shap
+        import xgboost as xgb
         base_path = os.path.join(os.path.dirname(__file__), 'ml_models')
         try:
             preprocessor = joblib.load(os.path.join(base_path, 'preprocessor.joblib'))
@@ -36,6 +34,8 @@ class FertilizerMLService:
 
     @classmethod
     def predict(cls, data: dict) -> dict:
+        import numpy as np
+        import pandas as pd
         if cls._model is None:
             cls.load_model()
 

@@ -130,6 +130,28 @@ test('точка на карте попадает в координаты и т�
   await expect(page.getByLabel(/минеральной почве/)).not.toBeChecked();
 });
 
+test('на общем сайте поле выбирают из готовых', async ({ page }) => {
+  const points = [
+    { id: 'reference', name: 'опорное поле под Минском', lat: 53.9, lon: 27.57 },
+    { id: '52.189_23.779_field', name: 'поле у города Брест', lat: 52.189, lon: 23.779, first_year: 2014 },
+  ];
+  await page.route('**/nitrogen/status/', async (route) => {
+    const status = await (await route.fetch()).json();
+    await route.fulfill({ json: { ...status, limits: { ...status.limits, points } } });
+  });
+  await openNitrogen(page);
+  const picker = page.getByRole('combobox', { name: /^Поле/ });
+  await expect(picker).toHaveValue('reference');
+  await expect(page.getByRole('button', { name: 'Выбрать другое поле' })).toHaveCount(0);
+  await expect(season(page).getByLabel('Год').locator('option')).toHaveCount(36);
+  const map = page.getByRole('application', { name: /Карта/ });
+  await expect(map.locator('canvas')).toBeVisible();
+  await expect.poll(() => map.evaluate((box) => box.clientWidth - box.querySelector('canvas')!.clientWidth)).toBe(0);
+  await map.click({ position: { x: 60, y: 300 } }); // юго-запад: ближе всего Брест
+  await expect(picker).toHaveValue('52.189_23.779_field');
+  await expect(season(page).getByLabel('Год').locator('option')).toHaveCount(12);
+});
+
 test('сравнение вариантов открывается на том же сайте целиком', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Сравнение вариантов' }).click();
